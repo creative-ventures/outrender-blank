@@ -3,11 +3,12 @@ import { randomUUID } from 'node:crypto'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import lockfile from 'proper-lockfile'
+import { readPlacements, renderPlacements, verifyComponentFiles } from './verify-components.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const binding = JSON.parse(readFileSync(resolve(root, '.outrender-project.json')))
 const request = JSON.parse(process.argv[2] ?? '{}')
-const { project_id, revision, product, id, version, entrypoint, instance = id, page = '/', position, background, tone = 'original' } = request
+const { project_id, revision, product, id, version, entrypoint, instance = id, page = '/', position, background, file_hashes, tone = 'original' } = request
 if (!project_id || project_id !== binding.project_id || revision !== binding.revision || product !== binding.product)
   throw new Error('Select the project again and sync its binding before placement.')
 if (typeof id !== 'string' || !id.startsWith(product + '-') || !/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(id) ||
@@ -28,24 +29,29 @@ const target = resolve(root, 'src/app/installed.js')
 const release = await lockfile.lock(target, { retries: 5 })
 const temp = target + '.' + randomUUID() + '.tmp'
 try {
-  const prefix = '// Outrender placements '
-  const firstLine = readFileSync(target, 'utf8').split('\n', 1)[0]
-  if (!firstLine.startsWith(prefix)) throw new Error('The placement registry has an unknown format.')
-  const all = JSON.parse(firstLine.slice(prefix.length))
+  const all = readPlacements(readFileSync(target, 'utf8'))
+  const knownRelease = all.find(row => row.id === id && row.version === version && row.file_hashes)
+  if (knownRelease && knownRelease.entrypoint !== entrypoint) {
+    throw new Error('The entrypoint does not match the installed Outrender release. Fetch the release again.')
+  }
+  if (knownRelease && file_hashes) {
+    const knownHashes = knownRelease.file_hashes
+    if (Object.keys(knownHashes).length !== Object.keys(file_hashes).length ||
+        Object.entries(knownHashes).some(([path, hash]) => file_hashes[path] !== hash)) {
+      throw new Error('The manifest does not match the installed Outrender release. Fetch the release again.')
+    }
+  }
+  const manifest = file_hashes ?? knownRelease?.file_hashes
+  if (!manifest) throw new Error('Use the complete placement from get_component, including file_hashes.')
+  verifyComponentFiles({ id, entrypoint, file_hashes: manifest })
   const currentPage = all.filter(row => row.page === page)
   const previous = currentPage.findIndex(row => row.instance === instance)
   if (previous >= 0) currentPage.splice(previous, 1)
   const index = position === undefined ? (previous < 0 ? currentPage.length : previous) : position - 1
   if (index > currentPage.length) throw new Error('Choose a position on the current page.')
-  currentPage.splice(index, 0, { id, version, entrypoint, instance, page, tone, ...(background ? { background } : {}) })
+  currentPage.splice(index, 0, { id, version, entrypoint, instance, page, tone, ...(manifest ? { file_hashes: manifest } : {}), ...(background ? { background } : {}) })
   const rows = [...all.filter(row => row.page !== page), ...currentPage]
-  const paths = [...new Set(rows.map(row => row.entrypoint))]
-  const imports = paths.map((path, i) => 'import Block' + i + ' from ' + JSON.stringify('@/' + path.slice(4)))
-  const entries = rows.map(row => '  { page: ' + JSON.stringify(row.page) + ', instance: ' +
-    JSON.stringify(row.instance) + ', tone: ' + JSON.stringify(row.tone || 'original') + (row.background ? ', background: ' + JSON.stringify(row.background) : '') +
-    ', Block: Block' + paths.indexOf(row.entrypoint) + ' }')
-  const output = [prefix + JSON.stringify(rows), ...imports, 'export const installed = [', entries.join(',\n'), ']', ''].join('\n')
-  writeFileSync(temp, output, { flag: 'wx' })
+  writeFileSync(temp, renderPlacements(rows), { flag: 'wx' })
   renameSync(temp, target)
   console.log(id + ' at ' + page + ' position ' + (index + 1))
 } finally {

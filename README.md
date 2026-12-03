@@ -8,7 +8,15 @@ Connect your agent to `https://api.outrender.net/v1/mcp` and sign in to [Outrend
 
 Plan the page or deck structure. Search the catalogue and fetch a component and all its versioned files before placing it. Sites use `sites-header-wide` and `sites-footer-wide` by default, both fetched from MCP. Place the content between the header and footer. Place one layout per slide for a presentation. Apply the project's tokens and translate content and navigation for each selected locale. Use stable placement instance names so retries update the same position.
 
+Keep every versioned catalogue file byte-for-byte identical to its release. The placement command verifies the source hashes returned by MCP, and the build verifies them again. Put localized inputs in `src/app/component-props.ts` using the block's documented interface. If the block cannot express the requested content, choose another catalogue block. A user who explicitly asks to change a specific section can authorize a separate project-owned copy. Keep the catalogue release and its placement record intact until the custom copy is ready.
+
 `npm ci` installs the core dependencies. Add component dependencies as you install each block. Run `npm run build` and verify the site or deck in the browser.
+
+## Site review before publication
+
+Keep the complete catalogue structure, including headings, descriptions, media and interactive controls. Use the original first section to introduce the offer and the visitor's next action. Use the requested number of substantive sections. Place the FAQ after the offer, examples and actions unless the user asks for a different order. Choose galleries or sliders where they help visitors make a decision, with named image slots until assets arrive. Choose Fly app and process names using the conventions of existing apps in the same organization.
+
+Run `node scripts/verify-components.mjs`, build the site and run `node scripts/review-site.mjs <candidate-url> <review.json>`. Use separate reviews for header legibility on the actual first section and all header states, complete localization, pixel comparison to the exact release with matching inputs and design settings, and an independent marketing assessment of each section. Include mobile and desktop, both themes, and all configured locales. Withhold publication while any check or its evidence is missing. The Starter's AGENTS.md documents the review manifest.
 
 ## Local content and publishing
 

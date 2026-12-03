@@ -1,0 +1,2 @@
+# Catalogue package files must survive Git checkout without line-ending changes.
+src/blocks/** -text

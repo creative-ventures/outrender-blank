@@ -9,7 +9,8 @@
     "place": "node scripts/place-block.mjs",
     "images": "node scripts/optimize-images.mjs",
     "video": "node scripts/optimize-video.mjs",
-    "pdf": "node scripts/export-pdf.mjs"
+    "pdf": "node scripts/export-pdf.mjs",
+    "prebuild": "node scripts/verify-components.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.0.17",
