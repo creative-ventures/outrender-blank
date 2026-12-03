@@ -1,0 +1,38 @@
+# TEMPLATE — copy to the repository root to use it. Nothing in deploy/ is live.
+#
+# Netlify detects Next.js on its own; this file exists for the parts worth
+# setting deliberately rather than inheriting.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # NEXT_PUBLIC_* values are inlined at build time, so anything the browser
+  # needs belongs here as well as in the site's environment settings.
+  # Never a secret: both end up in the client bundle.
+  NEXT_PUBLIC_GA_MEASUREMENT_ID = ""
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Deploy previews should never compete with production in search results.
+[context.deploy-preview.environment]
+  NEXT_PUBLIC_NOINDEX = "1"
+
+[context.branch-deploy.environment]
+  NEXT_PUBLIC_NOINDEX = "1"

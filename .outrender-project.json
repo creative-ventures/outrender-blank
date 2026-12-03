@@ -1,0 +1,47 @@
+{
+  "name": "Outrender Blank",
+  "project_id": null,
+  "revision": 0,
+  "product": "sites",
+  "design": {
+    "theme": "system",
+    "languages": {
+      "locales": [
+        "en-US",
+        "ru-RU"
+      ],
+      "defaultLocale": "en-US"
+    },
+    "meta": {
+      "url": "",
+      "title": "",
+      "description": "",
+      "keywords": ""
+    },
+    "seo": {
+      "crawl": false,
+      "sitemap": true,
+      "llms": true
+    }
+  },
+  "tokens": {
+    "--primary": "#EB543E",
+    "--primary-foreground": "#FFFFFF",
+    "--color-ink": "#1A1A1A",
+    "--color-surface": "#FAFAFA",
+    "--color-ink-dark": "#FAFAFA",
+    "--color-surface-dark": "#151515",
+    "--grid-gap": "1.5rem",
+    "--media-radius": "12px",
+    "--pw-guide-alpha": 0,
+    "--pw-axis-alpha": 0,
+    "--pw-cross-alpha": 0,
+    "--font-display": "Helvetica, Arial, sans-serif",
+    "--font-body": "Helvetica, Arial, sans-serif"
+  },
+  "localeTags": {
+    "en": "en-US",
+    "ru": "ru-RU"
+  },
+  "fontStylesheet": ""
+}

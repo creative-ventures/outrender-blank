@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --container-8xl: 88rem;
+  --color-primary: var(--primary);
+  --color-foreground: var(--color-ink);
+  --font-sans: var(--font-body);
+  --color-surface: #eaeaea;
+  --color-ink: #1a1a1a;
+}
+html[data-page-theme="light"] { color-scheme: light; }
+html[data-page-theme="dark"] { color-scheme: dark; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+[data-page-theme="dark"] body { background: var(--color-ink); color: var(--color-surface); }
+h1, h2, h3 { font-family: var(--font-display); }
+body > nav { display: flex; justify-content: flex-end; gap: 1rem; padding: 1rem; }
+nav [aria-current] { text-decoration: underline; }
+main { min-height: 85svh; }
+main[data-product='slides'] > * { min-height: 100svh; }
+@media print {
+  body > nav { display: none; }
+  main[data-product='slides'] > * { min-height: 0; break-after: page; break-inside: avoid; }
+  main[data-product='slides'] > :last-child { break-after: auto; }
+}
+:root {
+  --pw-guide: color-mix(in srgb, var(--color-ink) calc(var(--pw-guide-alpha) * 100%), transparent);
+  --pw-axis: color-mix(in srgb, var(--color-ink) calc(var(--pw-axis-alpha) * 100%), transparent);
+  --pw-cross: color-mix(in srgb, var(--color-ink) calc(var(--pw-cross-alpha) * 100%), transparent);
+  --pw-line: color-mix(in srgb, var(--color-ink) 4%, transparent);
+  --hl-muted: rgb(0 0 0 / 30%);
+  --heading-accent: inherit;
+}
+.dark {
+  --pw-guide: color-mix(in srgb, var(--color-surface) calc(var(--pw-guide-alpha) * 130%), transparent);
+  --pw-axis: color-mix(in srgb, var(--color-surface) calc(var(--pw-axis-alpha) * 130%), transparent);
+  --pw-cross: color-mix(in srgb, var(--color-surface) calc(var(--pw-cross-alpha) * 130%), transparent);
+  --pw-line: color-mix(in srgb, var(--color-surface) 5%, transparent);
+  --hl-muted: rgb(255 255 255 / 30%);
+}
+@page slide { size: 320mm 180mm; margin: 0; }
+@media print {
+  main[data-product='slides'] { page: slide; }
+  main[data-product='slides'] > * { height: 180mm; min-height: 180mm; }
+}
+
+[data-section-tone] { background: var(--color-surface); color: var(--color-ink); }
+[data-section-tone].dark { background: var(--color-ink); color: var(--color-surface); }
+
+/* Isolated full-bleed photo sections ship with a dark foreground and scrim.
+   In the light treatment reverse their monochrome layers while keeping media in colour. */
+[data-section-tone='light'] > section.dark,
+[data-section-tone='light'] > div > section.dark {
+  filter: invert(1) hue-rotate(180deg);
+}
+[data-section-tone='light'] > section.dark :is(img, video, canvas),
+[data-section-tone='light'] > div > section.dark :is(img, video, canvas) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+[data-section-tone='light'] [data-blend-media='bleed'] { background: var(--color-surface); }
+[data-section-tone='dark'] [data-blend-media='bleed'] { background: var(--color-ink); }
+[data-section-tone='light'] [data-blend-media='bleed'] > div:first-child,
+[data-section-tone='dark'] [data-blend-media='bleed'] > div:first-child { opacity: .72; }
+
+.core-blog {
+  max-width: 70ch;
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 72px) 24px;
+  overflow-wrap: anywhere;
+}
+.core-blog :is(h1, h2, h3, p, ul, ol, blockquote, pre) { margin-block: 0.65em; }
+.core-blog h1 { font-size: clamp(32px, 6vw, 56px); }
+.core-blog h2 { font-size: 1.5rem; }
+.core-blog :is(ul, ol) { padding-inline-start: 1.5em; }
+.core-blog ul { list-style: disc; }
+.core-blog ol { list-style: decimal; }
+.core-blog a { text-decoration: underline; }
+.core-blog pre { overflow: auto; }

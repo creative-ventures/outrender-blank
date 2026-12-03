@@ -1,0 +1,33 @@
+'use client'
+
+import type { ReactNode } from 'react'
+import { ThemeProvider, useTheme } from 'next-themes'
+import { localizeHref, LOCALE_CODES, LOCALES, type Locale } from '@/locales/registry'
+
+function Controls({ locale, page }: { locale: Locale; page: string }) {
+  const { resolvedTheme, setTheme } = useTheme()
+  return <nav aria-label={locale === 'ru' ? 'Настройки' : 'Preferences'}>
+    {LOCALE_CODES.length > 1 && LOCALE_CODES.map(code => <a key={code} href={localizeHref(page, code)}
+      lang={LOCALES[code].htmlLang} aria-current={code === locale ? 'page' : undefined}>{LOCALES[code].short}</a>)}
+    <button onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
+      {locale === 'ru' ? 'Сменить тему' : 'Switch theme'}
+    </button>
+  </nav>
+}
+
+export type SectionBackground = 'white' | 'black' | 'primary' | 'accent' | 'surface' | 'image'
+
+export function SectionAppearance({ tone = 'original', background, children }: {
+  tone?: 'original' | 'light' | 'dark'; background?: SectionBackground; children: ReactNode
+}) {
+  const { resolvedTheme } = useTheme()
+  if (background) return <div data-section-background={background}>{children}</div>
+  const dark = tone === 'dark' || (tone === 'original' && resolvedTheme === 'dark')
+  return <div data-section-tone={tone} className={dark ? 'dark' : undefined}>{children}</div>
+}
+
+export function Theme({ initial, locale, page, children }: { initial: string; locale: Locale; page: string; children: ReactNode }) {
+  return <ThemeProvider attribute="data-page-theme" defaultTheme={initial} enableSystem>
+    <Controls locale={locale} page={page} />{children}
+  </ThemeProvider>
+}

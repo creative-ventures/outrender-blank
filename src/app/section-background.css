@@ -1,0 +1,90 @@
+[data-section-background] {
+  --section-ink: var(--color-ink);
+  --section-surface: var(--color-surface);
+  --section-white: var(--color-white, white);
+  --section-black: var(--color-black, black);
+}
+
+[data-section-background='white'] > :is(section, .site-chrome) {
+  --preview-section-background: light-dark(var(--section-white), var(--section-black));
+  --preview-section-text: light-dark(var(--section-ink), var(--section-white));
+}
+
+[data-section-background='black'] > :is(section, .site-chrome) {
+  --preview-section-background: light-dark(var(--section-ink), var(--color-ink-dark, #404040));
+  --preview-section-text: var(--section-white);
+}
+
+[data-section-background='primary'] > :is(section, .site-chrome) {
+  --preview-section-background: var(--primary);
+  --preview-section-text: var(--primary-foreground);
+}
+
+[data-section-background='accent'] > :is(section, .site-chrome) {
+  --preview-section-background: var(--accent);
+  --preview-section-text: var(--accent-foreground);
+}
+
+[data-section-background='surface'] > :is(section, .site-chrome) {
+  --preview-section-background: light-dark(var(--section-surface), var(--color-surface-dark, #252525));
+  --preview-section-text: light-dark(var(--section-ink), var(--section-white));
+}
+
+[data-section-background] > :is(section, .site-chrome) {
+  /* Some sections set their native colour inline. */
+  background-color: var(--preview-section-background) !important;
+  color: var(--preview-section-text) !important;
+  --color-ink: var(--preview-section-text);
+  --color-foreground: var(--preview-section-text);
+  --pw-guide: color-mix(in srgb, currentColor calc(var(--pw-guide-alpha) * 100%), transparent);
+  --pw-axis: color-mix(in srgb, currentColor calc(var(--pw-axis-alpha) * 100%), transparent);
+  --pw-cross: color-mix(in srgb, currentColor calc(var(--pw-cross-alpha) * 100%), transparent);
+}
+
+[data-section-background] > section.dark {
+  --color-surface: var(--preview-section-text);
+}
+
+/* Keep full-bleed media visible while letting the chosen section colour show through. */
+[data-section-background] > section > .absolute.inset-0:has(:is(img, video, picture)) {
+  opacity: 0.25;
+}
+
+[data-section-background] > section:has(> .absolute.inset-0 :is(img, video, picture))
+  :where([class~='text-white']):not([class*='mix-blend']) {
+  color: var(--preview-section-text);
+}
+
+[data-section-background] [data-hl-char] {
+  color: var(--preview-section-text) !important;
+}
+
+[data-section-background] > section .cta-primary .btn-bubble-arrow__arrow {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+}
+
+[data-section-background] > section .cta-primary .btn-bubble-arrow__arrow-svg {
+  color: inherit;
+}
+
+[data-section-background='primary'] > section .cta-primary .btn-bubble-arrow__content {
+  background: var(--primary-foreground);
+  color: var(--primary);
+}
+
+
+[data-section-background='image'] > section {
+  --preview-section-background: light-dark(var(--section-white), var(--section-black));
+  --preview-section-text: light-dark(var(--section-ink), var(--section-white));
+  --image-scrim: color-mix(in srgb, var(--preview-section-background) 70%, transparent);
+  background-image: linear-gradient(var(--image-scrim), var(--image-scrim)), var(--section-image, none);
+  background-size: cover;
+  background-position: center;
+}
+
+[data-section-background='primary'] .site-actions .site-arc.primary,
+[data-section-background='primary'] .site-bubble strong {
+  background: var(--primary-foreground);
+  color: var(--primary);
+}
