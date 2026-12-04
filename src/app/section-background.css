@@ -5,32 +5,32 @@
   --section-black: var(--color-black, black);
 }
 
-[data-section-background='white'] > :is(section, .site-chrome) {
+[data-section-background='white'] > :is(section, .site-chrome, .out-gallery-section) {
   --preview-section-background: light-dark(var(--section-white), var(--section-black));
   --preview-section-text: light-dark(var(--section-ink), var(--section-white));
 }
 
-[data-section-background='black'] > :is(section, .site-chrome) {
+[data-section-background='black'] > :is(section, .site-chrome, .out-gallery-section) {
   --preview-section-background: light-dark(var(--section-ink), var(--color-ink-dark, #404040));
   --preview-section-text: var(--section-white);
 }
 
-[data-section-background='primary'] > :is(section, .site-chrome) {
+[data-section-background='primary'] > :is(section, .site-chrome, .out-gallery-section) {
   --preview-section-background: var(--primary);
   --preview-section-text: var(--primary-foreground);
 }
 
-[data-section-background='accent'] > :is(section, .site-chrome) {
+[data-section-background='accent'] > :is(section, .site-chrome, .out-gallery-section) {
   --preview-section-background: var(--accent);
   --preview-section-text: var(--accent-foreground);
 }
 
-[data-section-background='surface'] > :is(section, .site-chrome) {
+[data-section-background='surface'] > :is(section, .site-chrome, .out-gallery-section) {
   --preview-section-background: light-dark(var(--section-surface), var(--color-surface-dark, #252525));
   --preview-section-text: light-dark(var(--section-ink), var(--section-white));
 }
 
-[data-section-background] > :is(section, .site-chrome) {
+[data-section-background] > :is(section, .site-chrome, .out-gallery-section) {
   /* Some sections set their native colour inline. */
   background-color: var(--preview-section-background) !important;
   color: var(--preview-section-text) !important;
@@ -74,7 +74,7 @@
 }
 
 
-[data-section-background='image'] > section {
+[data-section-background='image'] > :is(section, .out-gallery-section) {
   --preview-section-background: light-dark(var(--section-white), var(--section-black));
   --preview-section-text: light-dark(var(--section-ink), var(--section-white));
   --image-scrim: color-mix(in srgb, var(--preview-section-background) 70%, transparent);
