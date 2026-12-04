@@ -8,6 +8,8 @@ Connect your agent to `https://api.outrender.net/v1/mcp` and sign in to [Outrend
 
 Plan the page or deck structure. Search the catalogue and fetch a component and all its versioned files before placing it. Sites use `sites-header-wide` and `sites-footer-wide` by default, both fetched from MCP. Place the content between the header and footer. Place one layout per slide for a presentation. Apply the project's tokens and translate content and navigation for each selected locale. Use stable placement instance names so retries update the same position.
 
+Slides receive a shared upper index and project lockup. The starter derives the number from the placement order on the current route. Each block keeps its own lower axes. Custom slide routes can render `SlideChrome` inside each frame, passing its 1-based position in the rendered deck and setting the frame's foreground color.
+
 Keep every versioned catalogue file byte-for-byte identical to its release. The placement command verifies the source hashes returned by MCP, and the build verifies them again. Put localized inputs in `src/app/component-props.ts` using the block's documented interface. If the block cannot express the requested content, choose another catalogue block. A user who explicitly asks to change a specific section can authorize a separate project-owned copy. Keep the catalogue release and its placement record intact until the custom copy is ready.
 
 `npm ci` installs the core dependencies. Add component dependencies as you install each block. Run `npm run build` and verify the site or deck in the browser.

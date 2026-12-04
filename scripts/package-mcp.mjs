@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { readPlacements } from './verify-components.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const output = resolve(process.argv[2] || root + '../outrender-back-fastapi/app/data')
@@ -15,6 +16,7 @@ const files = Object.fromEntries(snapshot(commit).filter(path => !excluded.has(p
 ]))
 if (Object.keys(files).some(path => path.startsWith('src/blocks/') || path.startsWith('public/') && path !== 'public/.gitkeep' ||
     path.startsWith('content/') && path !== 'content/blog/.gitkeep')) throw new Error('The core contains catalogue or demo assets.')
+if (readPlacements(files['src/app/installed.js']).length) throw new Error('The starter placement registry must be empty.')
 
 writeFileSync(resolve(output, 'starter.json'), JSON.stringify(files, null, 2) + '\n')
 writeFileSync(resolve(output, 'starter-source.json'), JSON.stringify({
