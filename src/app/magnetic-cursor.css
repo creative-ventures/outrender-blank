@@ -7,22 +7,22 @@
 .magnetic-link:hover .cursor-bg {
   opacity: 1;
 }
-/* Dark theme + nav */
-:is(.dark, [data-page-theme="dark"]) .mega-nav .magnetic-link .cursor-bg {
+/* Keep the quiet Contact action's translucent fill and inherited text color. */
+:is(.dark, [data-page-theme="dark"]) .mega-nav .magnetic-link:where(:not(.site-quiet)) .cursor-bg {
   background-color: #fff;
 }
-:is(.dark, [data-page-theme="dark"]) .mega-nav .magnetic-link:hover,
-:is(.dark, [data-page-theme="dark"]) .mega-nav .magnetic-link:hover .magnetic-link__inner {
+:is(.dark, [data-page-theme="dark"]) .mega-nav .magnetic-link:where(:not(.site-quiet)):hover,
+:is(.dark, [data-page-theme="dark"]) .mega-nav .magnetic-link:where(:not(.site-quiet)):hover .magnetic-link__inner {
   color: rgb(32, 29, 29);
 }
 /* Inverted nav (light theme but page starts on a dark section): treat the
  * magnetic-link the same way the dark theme treats it — white pill on hover
  * with the label flipping to dark for contrast against the bubble. When the
  * dropdown is open the nav becomes light bg again, so we exclude that state. */
-.mega-nav[data-nav-inverted="true"]:not([data-menu-open="true"]) .magnetic-link .cursor-bg {
+.mega-nav[data-nav-inverted="true"]:not([data-menu-open="true"]) .magnetic-link:where(:not(.site-quiet)) .cursor-bg {
   background-color: #fff;
 }
-.mega-nav[data-nav-inverted="true"]:not([data-menu-open="true"]) .magnetic-link:hover,
-.mega-nav[data-nav-inverted="true"]:not([data-menu-open="true"]) .magnetic-link:hover .magnetic-link__inner {
+.mega-nav[data-nav-inverted="true"]:not([data-menu-open="true"]) .magnetic-link:where(:not(.site-quiet)):hover,
+.mega-nav[data-nav-inverted="true"]:not([data-menu-open="true"]) .magnetic-link:where(:not(.site-quiet)):hover .magnetic-link__inner {
   color: rgb(32, 29, 29);
 }
