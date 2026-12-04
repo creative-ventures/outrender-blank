@@ -22,6 +22,11 @@
   opacity: .75;
 }
 
+[data-slide-frame]:is([data-section-background='primary'], [data-section-background='accent'])
+  > .outrender-slide-chrome .outrender-slide-index {
+  opacity: 1;
+}
+
 .outrender-slide-marker {
   flex: none;
   width: 6px;

@@ -5,40 +5,56 @@
   --section-black: var(--color-black, black);
 }
 
-[data-section-background='white'] > :is(section, .site-chrome, .out-gallery-section) {
-  --preview-section-background: light-dark(var(--section-white), var(--section-black));
-  --preview-section-text: light-dark(var(--section-ink), var(--section-white));
+[data-section-background='white'],
+[data-section-background='image'] {
+  --section-paper: light-dark(var(--section-white), var(--section-black));
+  --section-text: light-dark(var(--section-ink), var(--section-white));
 }
 
-[data-section-background='black'] > :is(section, .site-chrome, .out-gallery-section) {
-  --preview-section-background: light-dark(var(--section-ink), var(--color-ink-dark, #404040));
-  --preview-section-text: var(--section-white);
+[data-section-background='black'] {
+  --section-paper: light-dark(var(--section-ink), var(--color-ink-dark, #404040));
+  --section-text: var(--section-white);
 }
 
-[data-section-background='primary'] > :is(section, .site-chrome, .out-gallery-section) {
-  --preview-section-background: var(--primary);
-  --preview-section-text: var(--primary-foreground);
+[data-section-background='primary'] {
+  --section-paper: var(--primary);
+  --section-text: var(--primary-foreground);
 }
 
-[data-section-background='accent'] > :is(section, .site-chrome, .out-gallery-section) {
-  --preview-section-background: var(--accent);
-  --preview-section-text: var(--accent-foreground);
+[data-section-background='accent'] {
+  --section-paper: var(--accent);
+  --section-text: var(--accent-foreground);
 }
 
-[data-section-background='surface'] > :is(section, .site-chrome, .out-gallery-section) {
-  --preview-section-background: light-dark(var(--section-surface), var(--color-surface-dark, #252525));
-  --preview-section-text: light-dark(var(--section-ink), var(--section-white));
+[data-section-background='surface'] {
+  --section-paper: light-dark(var(--section-surface), var(--color-surface-dark, #252525));
+  --section-text: light-dark(var(--section-ink), var(--section-white));
+}
+
+[data-slide-frame] {
+  font-family: var(--font-body, sans-serif);
+}
+
+[data-slide-frame][data-section-background],
+[data-section-background] > :is(section, .site-chrome, .out-gallery-section) {
+  /* Some sections set their native colour inline. */
+  --preview-section-background: var(--section-paper);
+  --preview-section-text: var(--section-text);
+  background-color: var(--preview-section-background) !important;
+  color: var(--preview-section-text) !important;
 }
 
 [data-section-background] > :is(section, .site-chrome, .out-gallery-section) {
-  /* Some sections set their native colour inline. */
-  background-color: var(--preview-section-background) !important;
-  color: var(--preview-section-text) !important;
   --color-ink: var(--preview-section-text);
   --color-foreground: var(--preview-section-text);
   --pw-guide: color-mix(in srgb, currentColor calc(var(--pw-guide-alpha) * 100%), transparent);
   --pw-axis: color-mix(in srgb, currentColor calc(var(--pw-axis-alpha) * 100%), transparent);
   --pw-cross: color-mix(in srgb, currentColor calc(var(--pw-cross-alpha) * 100%), transparent);
+}
+
+[data-slide-frame][data-section-background] > :is(section, .out-gallery-section) {
+  /* The frame owns the field, including the space outside the section and any image. */
+  background-color: transparent !important;
 }
 
 [data-section-background] > section.dark {
@@ -74,9 +90,8 @@
 }
 
 
-[data-section-background='image'] > :is(section, .out-gallery-section) {
-  --preview-section-background: light-dark(var(--section-white), var(--section-black));
-  --preview-section-text: light-dark(var(--section-ink), var(--section-white));
+[data-slide-frame][data-section-background='image'],
+[data-section-background='image']:not([data-slide-frame]) > :is(section, .out-gallery-section) {
   --image-scrim: color-mix(in srgb, var(--preview-section-background) 70%, transparent);
   background-image: linear-gradient(var(--image-scrim), var(--image-scrim)), var(--section-image, none);
   background-size: cover;

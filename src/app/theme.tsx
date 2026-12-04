@@ -3,6 +3,9 @@
 import type { ReactNode } from 'react'
 import { ThemeProvider, useTheme } from 'next-themes'
 import { localizeHref, LOCALE_CODES, LOCALES, type Locale } from '@/locales/registry'
+import type { SectionBackground } from './section-backgrounds'
+
+export type { SectionBackground } from './section-backgrounds'
 
 function Controls({ locale, page }: { locale: Locale; page: string }) {
   const { resolvedTheme, setTheme } = useTheme()
@@ -14,8 +17,6 @@ function Controls({ locale, page }: { locale: Locale; page: string }) {
     </button>
   </nav>
 }
-
-export type SectionBackground = 'white' | 'black' | 'primary' | 'accent' | 'surface' | 'image'
 
 export function SectionAppearance({ tone = 'original', background, children }: {
   tone?: 'original' | 'light' | 'dark'; background?: SectionBackground; children: ReactNode

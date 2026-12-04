@@ -5,6 +5,7 @@ import project from '../../.outrender-project.json'
 import { installed } from './installed'
 import { componentProps } from './component-props'
 import { CatalogueSlideChrome } from './slide-chrome'
+import { SlideFrame } from './slide-frame'
 import { SectionAppearance, type SectionBackground } from './theme'
 
 type Placement = {
@@ -18,10 +19,15 @@ type Placement = {
 export default function Content({ locale, page }: { locale: Locale; page: string }) {
   const blocks = (installed as Placement[]).filter(block => block.page === page)
   if (!blocks.length && page !== '/') notFound()
-  return <>{blocks.map(({ instance, tone, background, Block }, index) =>
-    <SectionAppearance key={instance} tone={tone} background={background}>
-      <Block {...componentProps(page, instance, locale)} locale={locale} />
-      {project.product === 'slides' && <CatalogueSlideChrome number={index + 1} />}
+  const slides = project.product === 'slides'
+  return <>{blocks.map(({ instance, tone, background, Block }, index) => {
+    const body = <Block {...componentProps(page, instance, locale)} locale={locale} />
+    if (slides && background) {
+      return <SlideFrame key={instance} number={index + 1} background={background}>{body}</SlideFrame>
+    }
+    return <SectionAppearance key={instance} tone={tone} background={background}>
+      {body}
+      {slides && <CatalogueSlideChrome number={index + 1} />}
     </SectionAppearance>
-  )}</>
+  })}</>
 }
