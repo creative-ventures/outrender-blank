@@ -15,6 +15,8 @@ The release manifest is part of every placement. Run `node scripts/verify-compon
 
 ## Review gates for a site
 
+Render the opening heading, intro, primary action and essential layout in the initial HTML. Keep the first screen visible before hydration. If an iframe is essential to the first screen, give it its real `src` in the initial HTML and load it eagerly. Use lazy loading for content below the fold. On every route, review a cold load with page JavaScript blocked or delayed. Check that the opening content is visible and the critical iframe request starts while page JavaScript is blocked. If a released opening component fails this check, record the defect and fix it upstream or choose a suitable release.
+
 Use separate reviewers for the four checks. The marketing reviewer must be independent of the person or agent that assembled the site. Run `node scripts/verify-components.mjs`, build the site and run `node scripts/review-site.mjs <candidate-url> <review.json>` from the project root. Supply Playwright Chromium with `npx playwright-core install chromium` or `CHROME_PATH`.
 
 1. **Header and opening field.** Open every route on desktop and mobile in light and dark. Confirm the header uses the variant for the first section's actual background, including forced section colors. Verify the logo, navigation and menu controls are visible and legible. Inspect image-backed headers against the rendered image, including near the edge of the frame. Check scrolled and open-menu states separately.
