@@ -40,7 +40,7 @@ export default function CursorMarquee() {
 
     const cursor = cursorRef.current
     if (!cursor) return
-    const card = cursor.querySelector('.cursor-marquee__card')
+    const card = cursor.querySelector<HTMLElement>('.cursor-marquee__card')
     const track = cursor.querySelector<HTMLElement>('.cursor-marquee__track')
     const [primary, duplicate] = cursor.querySelectorAll<HTMLElement>('[data-cursor-marquee-text-target]')
     if (!card || !track || !primary || !duplicate) return
@@ -61,8 +61,10 @@ export default function CursorMarquee() {
       let trackText = text
       if (media) {
         primary.textContent = text
+        const textWidth = primary.getBoundingClientRect().width
+        card.style.setProperty('--cursor-marquee-width', `${textWidth}px`)
         const minWidth = parseFloat(getComputedStyle(card).minWidth)
-        const repeat = Math.ceil(minWidth / Math.max(1, primary.offsetWidth))
+        const repeat = Math.ceil(minWidth / Math.max(1, textWidth))
         if (repeat > 1) trackText = Array<string>(repeat).fill(text).join('\u2002') + '\u2002'
       }
       const sec = trackText.length / SPEED_MULTIPLIER
