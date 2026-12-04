@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { useEffect, useRef } from 'react'
 
 const TRACK = '[data-catalogue-drag-cursor] [data-gallery-drag]'
+const FOLLOW_DURATION = 0.4
 
 export default function DragCursor() {
   const ref = useRef<HTMLDivElement>(null)
@@ -12,8 +13,8 @@ export default function DragCursor() {
     const cursorRoot = ref.current
     if (!cursorRoot || !matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const cursor: HTMLDivElement = cursorRoot
-    const xTo = gsap.quickTo(cursor, 'x', { duration: 0.3, ease: 'power3.out' })
-    const yTo = gsap.quickTo(cursor, 'y', { duration: 0.3, ease: 'power3.out' })
+    const xTo = gsap.quickTo(cursor, 'x', { duration: FOLLOW_DURATION, ease: 'power3.out' })
+    const yTo = gsap.quickTo(cursor, 'y', { duration: FOLLOW_DURATION, ease: 'power3.out' })
     let track: HTMLElement | null = null
     let pressed = false
 
@@ -27,6 +28,11 @@ export default function DragCursor() {
 
     function move(event: PointerEvent) {
       if (event.pointerType !== 'mouse') return hide()
+      if (pressed) {
+        xTo(event.clientX)
+        yTo(event.clientY)
+        return
+      }
       const target = document.elementFromPoint(event.clientX, event.clientY)
       const next = target?.closest<HTMLElement>(TRACK)
       if (!next || target?.closest('[data-slideshow="thumb"]')) return hide()
@@ -49,10 +55,11 @@ export default function DragCursor() {
       cursor.dataset.pressed = ''
     }
 
-    function release() {
+    function release(event: PointerEvent) {
       if (!pressed) return
       pressed = false
       delete cursor.dataset.pressed
+      move(event)
     }
 
     function leave(event: PointerEvent) {

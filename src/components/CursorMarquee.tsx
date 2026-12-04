@@ -41,10 +41,9 @@ export default function CursorMarquee() {
     const cursor = cursorRef.current
     if (!cursor) return
     const card = cursor.querySelector('.cursor-marquee__card')
-    const targets = cursor.querySelectorAll<HTMLElement>(
-      '[data-cursor-marquee-text-target]',
-    )
-    if (!card || targets.length === 0) return
+    const track = cursor.querySelector<HTMLElement>('.cursor-marquee__track')
+    const [primary, duplicate] = cursor.querySelectorAll<HTMLElement>('[data-cursor-marquee-text-target]')
+    if (!card || !track || !primary || !duplicate) return
 
     const xTo = gsap.quickTo(cursor, 'x', { duration: FOLLOW_DURATION, ease: 'power3' })
     const yTo = gsap.quickTo(cursor, 'y', { duration: FOLLOW_DURATION, ease: 'power3' })
@@ -61,18 +60,17 @@ export default function CursorMarquee() {
       cursor.toggleAttribute('data-cursor-marquee-wide', media)
       let trackText = text
       if (media) {
-        const [span] = targets
-        span.textContent = text
+        primary.textContent = text
         const minWidth = parseFloat(getComputedStyle(card).minWidth)
-        const repeat = Math.ceil(minWidth / Math.max(1, span.offsetWidth))
+        const repeat = Math.ceil(minWidth / Math.max(1, primary.offsetWidth))
         if (repeat > 1) trackText = Array<string>(repeat).fill(text).join('\u2002') + '\u2002'
       }
       const sec = trackText.length / SPEED_MULTIPLIER
-      targets.forEach((t) => {
-        t.textContent = trackText
-        t.style.animationPlayState = 'running'
-        t.style.animationDuration = `${sec}s`
-      })
+      primary.textContent = trackText
+      duplicate.textContent = trackText
+      track.style.animationDuration = `${sec}s`
+      track.style.animationPlayState = 'running'
+      for (const animation of track.getAnimations()) animation.currentTime = 0
       cursor.setAttribute('data-cursor-marquee-status', 'active')
       cursor.setAttribute('data-cursor-marquee-theme', theme)
       activeEl = el
@@ -83,9 +81,7 @@ export default function CursorMarquee() {
       cursor.setAttribute('data-cursor-marquee-status', 'not-active')
       if (pauseTimeout) clearTimeout(pauseTimeout)
       pauseTimeout = setTimeout(() => {
-        targets.forEach((t) => {
-          t.style.animationPlayState = 'paused'
-        })
+        track.style.animationPlayState = 'paused'
       }, HOVER_OUT_DELAY * 1000)
       activeEl = null
     }

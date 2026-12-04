@@ -39,7 +39,7 @@
   clip-path: inset(8% round 100rem);
 }
 [data-catalogue-drag-cursor] [data-drag-cursor],
-[data-catalogue-drag-cursor] [data-drag-cursor] * { cursor: none !important; }
+[data-catalogue-drag-cursor] [data-drag-cursor] * { cursor: default !important; }
 @media (hover: none), (pointer: coarse) {
   .catalogue-drag-cursor { display: none; }
 }
