@@ -1,9 +1,9 @@
 :root {
   --site-intro-size: clamp(40px, 5.3vw, 84px);
-  --site-section-title-size: clamp(36px, 4.1cqw, 66px);
-  --site-section-subtitle-size: clamp(20px, 2cqw, 30px);
-  --site-section-copy-size: clamp(16px, 1.35cqw, 20px);
-  --site-section-meta-size: clamp(13px, 1.1cqw, 16px);
+  --site-section-title-size: clamp(36px, 4.1vw, 66px);
+  --site-section-subtitle-size: clamp(20px, 2vw, 30px);
+  --site-section-copy-size: clamp(16px, 1.35vw, 20px);
+  --site-section-meta-size: clamp(13px, 1.1vw, 16px);
   --site-title-leading: 1.02;
   --site-title-tracking: -.05em;
   --site-copy-leading: 1.45;
@@ -30,7 +30,8 @@
 @scope (.out-grid[data-format='sites']) {
   :scope .band-cell { --paragraph-space: var(--site-title-copy-gap); }
 
-  :scope :is(h2.title, h2.sub, h2[data-section-heading], .title.block, .sub.block:first-child):not(.sr-only),
+  :scope :is(h2.title, h2.sub, h2[data-section-heading], .title.block):not(.sr-only),
+  :scope > .sub.block:not(.sub.block ~ .sub.block),
   :scope > .gallery-shell > h2 {
     font-family: var(--font-display, inherit);
     font-size: var(--site-heading-role-size);
@@ -45,7 +46,7 @@
     line-height: 1.15;
   }
 
-  :scope :is(p.body, .body.block, .caption, p[data-section-description]),
+  :scope :is(p.body, .body.block, .caption, p[data-section-description], .disclosure-row > p),
   :scope > .note.block {
     color: var(--site-type-description);
     font-size: var(--site-section-copy-size);
@@ -59,6 +60,12 @@
   }
 
   :scope :is(.body, .band-cell) > p + p { margin-block-start: var(--site-title-copy-gap); }
+
+  :scope .disclosure-row > summary > :is(h1, h2) {
+    font-size: var(--site-section-title-size);
+    line-height: var(--site-title-leading);
+    letter-spacing: var(--site-title-tracking);
+  }
 
   :scope :is(.metric small, small.label, figcaption, figcaption .label) {
     font-size: var(--site-section-meta-size);
