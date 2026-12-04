@@ -31,5 +31,5 @@ export function CatalogueSlideChrome({ number }: { number: number }) {
     setSection(placement?.querySelector<HTMLElement>(':scope > section, :scope > div > section') ??
       placement ?? null)
   }, [])
-  return <><template ref={marker} />{section && createPortal(<SlideChrome number={number} />, section)}</>
+  return <><template ref={marker} data-slide-chrome-anchor />{section && createPortal(<SlideChrome number={number} />, section)}</>
 }

@@ -11,6 +11,8 @@ try {
   if (!response?.ok() || !await page.locator('main[data-product=slides] > *').count()) {
     throw new Error('Open a rendered slide deck with at least one installed slide.')
   }
+  await page.waitForFunction(() => [...document.querySelectorAll('main[data-product=slides] > *')].every(slide =>
+    !slide.querySelector('[data-slide-chrome-anchor]') || slide.querySelector('.outrender-slide-chrome')))
   await page.evaluate(async () => {
     for (const image of document.images) image.loading = 'eager'
     await document.fonts.ready
