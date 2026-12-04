@@ -24,6 +24,15 @@
   will-change: clip-path;
   opacity: 0;
 }
+[data-cursor-marquee-wide] .cursor-marquee__card {
+  justify-content: flex-start;
+  min-width: 10rem;
+  max-width: min(24rem, calc(100vw - 2rem));
+}
+.cursor-marquee__track {
+  position: relative;
+  flex: none;
+}
 /* Show only while hovering a marquee target. Remains invisible otherwise. */
 [data-cursor-marquee-status='active'] .cursor-marquee__card {
   clip-path: inset(0 round 50em);

@@ -9,8 +9,8 @@
  * with `data-cursor-marquee-text="Some text"` will, on hover, trigger
  * the cursor card to reveal and scroll that text as a marquee.
  *
- * Media targets declare a stock fallback with `data-cursor-marquee-media`.
- * They use the design system's image badge setting and the page language.
+ * Media targets use `data-cursor-marquee-media` and supply the image's alt text.
+ * They follow the design system's image badge setting.
  * Controls inside a target and draggable rails keep their own affordances.
  */
 
@@ -25,11 +25,6 @@ const CONTROLS =
   'button, input, select, textarea, [role="button"], [role="tab"], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"]'
 const MEDIA_TARGET = '[data-cursor-marquee-media]'
 const TARGETS = `[data-cursor-marquee-text], ${MEDIA_TARGET}`
-const MEDIA_LABELS: Record<string, { view: string; enlarge: string }> = {
-  en: { view: 'View', enlarge: 'Enlarge' },
-  ru: { view: 'Смотреть', enlarge: 'Увеличить' },
-  ar: { view: 'عرض', enlarge: 'تكبير' },
-}
 
 export default function CursorMarquee() {
   const cursorRef = useRef<HTMLDivElement | null>(null)
@@ -45,30 +40,43 @@ export default function CursorMarquee() {
 
     const cursor = cursorRef.current
     if (!cursor) return
+    const card = cursor.querySelector('.cursor-marquee__card')
     const targets = cursor.querySelectorAll<HTMLElement>(
       '[data-cursor-marquee-text-target]',
     )
-    if (targets.length === 0) return
+    if (!card || targets.length === 0) return
 
     const xTo = gsap.quickTo(cursor, 'x', { duration: FOLLOW_DURATION, ease: 'power3' })
     const yTo = gsap.quickTo(cursor, 'y', { duration: FOLLOW_DURATION, ease: 'power3' })
 
     let pauseTimeout: ReturnType<typeof setTimeout> | null = null
     let activeEl: Element | null = null
+    let activeText = ''
     let pointer: { x: number; y: number } | null = null
 
     const playFor = (el: Element, text: string) => {
       if (pauseTimeout) clearTimeout(pauseTimeout)
       const theme = el.getAttribute('data-cursor-marquee-theme') || 'dark'
-      const sec = text.length / SPEED_MULTIPLIER
+      const media = el.matches(MEDIA_TARGET)
+      cursor.toggleAttribute('data-cursor-marquee-wide', media)
+      let trackText = text
+      if (media) {
+        const [span] = targets
+        span.textContent = text
+        const minWidth = parseFloat(getComputedStyle(card).minWidth)
+        const repeat = Math.ceil(minWidth / Math.max(1, span.offsetWidth))
+        if (repeat > 1) trackText = Array<string>(repeat).fill(text).join('\u2002') + '\u2002'
+      }
+      const sec = trackText.length / SPEED_MULTIPLIER
       targets.forEach((t) => {
-        t.textContent = text
+        t.textContent = trackText
         t.style.animationPlayState = 'running'
         t.style.animationDuration = `${sec}s`
       })
       cursor.setAttribute('data-cursor-marquee-status', 'active')
       cursor.setAttribute('data-cursor-marquee-theme', theme)
       activeEl = el
+      activeText = text
     }
 
     const pauseLater = () => {
@@ -96,20 +104,9 @@ export default function CursorMarquee() {
       if (hit && control && control !== hit && hit.contains(control)) hit = null
       // Draggable rails own their pointer affordance.
       if (el?.closest('[data-catalogue-drag-cursor] [data-gallery-drag]')) hit = null
-      let text = hit?.getAttribute('data-cursor-marquee-text')?.trim()
-      if (hit?.matches(MEDIA_TARGET)) {
-        const style = getComputedStyle(hit)
-        if (style.getPropertyValue('--image-badge').trim() === 'none') {
-          hit = null
-        } else if (!text) {
-          const language = document.documentElement.lang.toLowerCase().split('-')[0]
-          const labels = Object.hasOwn(MEDIA_LABELS, language) ? MEDIA_LABELS[language] : MEDIA_LABELS.en
-          const opensLightbox = hit.getAttribute('data-cursor-marquee-media') === 'enlarge'
-            && style.getPropertyValue('--gallery-lightbox').trim() !== '0'
-          text = opensLightbox ? labels.enlarge : labels.view
-        }
-      }
-      if (hit !== activeEl || (hit && text !== targets[0].textContent)) {
+      if (hit?.matches(MEDIA_TARGET) && getComputedStyle(hit).getPropertyValue('--image-badge').trim() === 'none') hit = null
+      const text = hit?.getAttribute('data-cursor-marquee-text')?.trim()
+      if (hit !== activeEl || (hit && text !== activeText)) {
         if (activeEl) pauseLater()
         if (hit && text) playFor(hit, text)
       }
@@ -130,7 +127,7 @@ export default function CursorMarquee() {
     window.addEventListener('pointermove', onMove, { passive: true })
     window.addEventListener('scroll', checkTarget, { passive: true })
     const bindingObserver = new MutationObserver(checkTarget)
-    bindingObserver.observe(document.documentElement, { attributeFilter: ['style', 'lang'] })
+    bindingObserver.observe(document.documentElement, { attributeFilter: ['style'] })
 
     const initT = setTimeout(() => {
       if (!activeEl) cursor.setAttribute('data-cursor-marquee-status', 'not-active')
@@ -154,18 +151,20 @@ export default function CursorMarquee() {
         aria-hidden="true"
       >
         <div className="cursor-marquee__card">
-          <span
-            data-cursor-marquee-text-target=""
-            className="cursor-marquee__text-span"
-          >
-            &nbsp;
-          </span>
-          <span
-            data-cursor-marquee-text-target=""
-            className="cursor-marquee__text-span is--duplicate"
-          >
-            &nbsp;
-          </span>
+          <div className="cursor-marquee__track">
+            <span
+              data-cursor-marquee-text-target=""
+              className="cursor-marquee__text-span"
+            >
+              &nbsp;
+            </span>
+            <span
+              data-cursor-marquee-text-target=""
+              className="cursor-marquee__text-span is--duplicate"
+            >
+              &nbsp;
+            </span>
+          </div>
         </div>
       </div>
     </>

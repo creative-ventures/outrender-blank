@@ -8,7 +8,7 @@ Plan the routes or slide order. For sites, obtain `sites-header-wide` and `sites
 
 Use the project’s design tokens for typography, colour, layout, motion, theme, buttons and brand assets. Read the `localeTags` mapping and serve the default language at `/`. Translate content, navigation and metadata for every configured language. With one locale, omit the language picker. Use the included brand-assets tools to prepare site icons and social cards.
 
-On media tiles with the released animated CursorMarquee, `imageBadge` controls the hover affordance. When enabled, empty tiles show the stock localized View label on pointer hover. Filled tiles use their media label or the stock fallback. Keep empty placeholders intact and leave visible captions and tooltips out. Draggable rails keep their own Drag cursor.
+On media tiles with the released animated CursorMarquee, `imageBadge` controls the hover affordance. Give each content image descriptive, localized alt text. The animated badge uses that text when enabled. Supply the same alt on a placeholder when its eventual image is known. Keep empty placeholders intact and leave visible captions and tooltips out. Draggable rails keep their own Drag cursor.
 
 For existing projects, check the local project binding, design revision, placements and backlog. Use `doctor` to identify core and component updates. Merge the changes while preserving project content. Build and verify the result in a browser. Use `npm run pdf` to export a running slide deck.
 
