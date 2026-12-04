@@ -1,0 +1,28 @@
+/* Magnetic link — hover fill via .cursor-bg (MagneticCursor animates this layer) */
+.magnetic-link .cursor-bg {
+  background-color: rgba(64, 64, 64, 0.06);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.magnetic-link:hover .cursor-bg {
+  opacity: 1;
+}
+/* Dark theme + nav */
+:is(.dark, [data-page-theme="dark"]) .mega-nav .magnetic-link .cursor-bg {
+  background-color: #fff;
+}
+:is(.dark, [data-page-theme="dark"]) .mega-nav .magnetic-link:hover,
+:is(.dark, [data-page-theme="dark"]) .mega-nav .magnetic-link:hover .magnetic-link__inner {
+  color: rgb(32, 29, 29);
+}
+/* Inverted nav (light theme but page starts on a dark section): treat the
+ * magnetic-link the same way the dark theme treats it — white pill on hover
+ * with the label flipping to dark for contrast against the bubble. When the
+ * dropdown is open the nav becomes light bg again, so we exclude that state. */
+.mega-nav[data-nav-inverted="true"]:not([data-menu-open="true"]) .magnetic-link .cursor-bg {
+  background-color: #fff;
+}
+.mega-nav[data-nav-inverted="true"]:not([data-menu-open="true"]) .magnetic-link:hover,
+.mega-nav[data-nav-inverted="true"]:not([data-menu-open="true"]) .magnetic-link:hover .magnetic-link__inner {
+  color: rgb(32, 29, 29);
+}

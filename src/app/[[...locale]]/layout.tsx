@@ -1,10 +1,12 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { routeFor, type Route } from '../route-locale'
 import { LOCALES } from '@/locales/registry'
+import MagneticCursor from '@/components/MagneticCursor'
 import { Theme } from '../theme'
 import settings from '../../../.outrender-project.json'
 import '../core.css'
 import '../section-background.css'
+import '../magnetic-cursor.css'
 
 import type { Metadata } from 'next'
 import cards from '../brand-routes.json'
@@ -40,7 +42,10 @@ export default async function Layout({ children, params }: Route & { children: R
   return (
     <html lang={LOCALES[locale].htmlLang} dir={LOCALES[locale].dir} suppressHydrationWarning style={settings.tokens as CSSProperties}>
       <head>{settings.fontStylesheet && <link rel="stylesheet" href={settings.fontStylesheet} />}</head>
-      <body><Theme initial={settings.design.theme} locale={locale} page={page}>{children}</Theme></body>
+      <body>
+        <Theme initial={settings.design.theme} locale={locale} page={page}>{children}</Theme>
+        {settings.product === 'sites' && <MagneticCursor />}
+      </body>
     </html>
   )
 }
