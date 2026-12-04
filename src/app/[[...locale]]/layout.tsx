@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { routeFor, type Route } from '../route-locale'
 import { LOCALES } from '@/locales/registry'
+import CursorMarquee from '@/components/CursorMarquee'
 import MagneticCursor from '@/components/MagneticCursor'
 import { Theme } from '../theme'
 import settings from '../../../.outrender-project.json'
@@ -44,7 +45,7 @@ export default async function Layout({ children, params }: Route & { children: R
       <head>{settings.fontStylesheet && <link rel="stylesheet" href={settings.fontStylesheet} />}</head>
       <body>
         <Theme initial={settings.design.theme} locale={locale} page={page}>{children}</Theme>
-        {settings.product === 'sites' && <MagneticCursor />}
+        {settings.product === 'sites' && <><MagneticCursor /><CursorMarquee /></>}
       </body>
     </html>
   )
