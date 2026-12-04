@@ -14,7 +14,7 @@
   --site-section-copy-measure: 46ch;
 }
 
-:where(.out-grid[data-format='sites'], .out-gallery-section, .site-type-section) {
+:where(.out-grid[data-format='sites'], .out-gallery-section, .public-pricing, [data-outrender-home] #intro) {
   --site-type-ink: var(--preview-section-text, light-dark(var(--color-ink, #1a1a1a), var(--color-white, #fff)));
   --site-type-paper: var(--preview-section-background, light-dark(var(--color-white, #fff), var(--color-black, #111)));
   --site-type-description: color-mix(in srgb, var(--site-type-ink) 76%, var(--site-type-paper));
