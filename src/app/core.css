@@ -20,6 +20,8 @@ body {
 h1, h2, h3 { font-family: var(--font-display); }
 body > nav { display: flex; justify-content: flex-end; gap: 1rem; padding: 1rem; }
 nav [aria-current] { text-decoration: underline; }
+/* Media labels use CursorMarquee. Preserve the separate carousel drag control. */
+.image-hover-badge:not(.gallery-drag-badge) { display: none !important; }
 @media (min-width: 1100px) {
   .mega-nav .site-actions :is(.site-bubble-actions, .site-arc-actions) { flex-wrap: nowrap; }
 }
