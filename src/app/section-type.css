@@ -28,6 +28,8 @@
 }
 
 @scope (.out-grid[data-format='sites']) {
+  :scope .band-cell { --paragraph-space: var(--site-title-copy-gap); }
+
   :scope :is(h2.title, h2.sub, h2[data-section-heading], .title.block, .sub.block:first-child):not(.sr-only),
   :scope > .gallery-shell > h2 {
     font-family: var(--font-display, inherit);
@@ -43,7 +45,7 @@
     line-height: 1.15;
   }
 
-  :scope :is(p.body, .body.block, p.caption, p[data-section-description]),
+  :scope :is(p.body, .body.block, .caption, p[data-section-description]),
   :scope > .note.block {
     color: var(--site-type-description);
     font-size: var(--site-section-copy-size);
@@ -56,7 +58,9 @@
     margin-block-start: var(--site-title-copy-gap);
   }
 
-  :scope :is(.metric small, small.label, figcaption .label) {
+  :scope :is(.body, .band-cell) > p + p { margin-block-start: var(--site-title-copy-gap); }
+
+  :scope :is(.metric small, small.label, figcaption, figcaption .label) {
     font-size: var(--site-section-meta-size);
     line-height: 1.3;
     color: var(--site-type-description);
