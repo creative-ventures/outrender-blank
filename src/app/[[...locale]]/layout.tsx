@@ -42,7 +42,7 @@ export default async function Layout({ children, params }: Route & { children: R
   const { locale, page } = await routeFor(params)
   return (
     <html lang={LOCALES[locale].htmlLang} dir={LOCALES[locale].dir} suppressHydrationWarning style={settings.tokens as CSSProperties}>
-      <head>{settings.fontStylesheet && <link rel="stylesheet" href={settings.fontStylesheet} />}</head>
+      {settings.fontStylesheet && <link rel="stylesheet" href={settings.fontStylesheet} precedence="default" />}
       <body>
         <Theme initial={settings.design.theme} locale={locale} page={page}>{children}</Theme>
         {settings.product === 'sites' && <><MagneticCursor /><CursorMarquee /></>}
