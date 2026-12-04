@@ -97,6 +97,8 @@ export default function CursorMarquee() {
       // attribute existed, and it ended up on screenshots.
       const control = el ? el.closest(CONTROLS) : null
       if (hit && control && control !== hit && hit.contains(control)) hit = null
+      // Draggable rails own their pointer affordance.
+      if (el?.closest('[data-catalogue-drag-cursor] [data-gallery-drag]')) hit = null
       if (hit !== activeEl) {
         if (activeEl) pauseLater()
         if (hit) playFor(hit)
@@ -134,87 +136,6 @@ export default function CursorMarquee() {
 
   return (
     <>
-      {/* Scoped styles — injected once with the component */}
-      <style jsx global>{`
-        .cursor-marquee {
-          z-index: 100;
-          pointer-events: none;
-          justify-content: center;
-          align-items: center;
-          display: flex;
-          position: fixed;
-          top: 0;
-          left: 0;
-          transform: translate(-50%, -50%);
-        }
-        .cursor-marquee__card {
-          color: #fff;
-          background-color: rgb(32, 29, 29);
-          justify-content: center;
-          align-items: center;
-          display: flex;
-          position: absolute;
-          overflow: hidden;
-          transition: all 0.4s cubic-bezier(0.75, 0, 0.25, 1);
-          transform: translateY(0%) rotate(0.001deg);
-          clip-path: inset(calc(50% - 0.25em) round 50em);
-          will-change: clip-path;
-          opacity: 0;
-        }
-        /* Show only while hovering a marquee target. Remains invisible otherwise. */
-        [data-cursor-marquee-status='active'] .cursor-marquee__card {
-          clip-path: inset(0 round 50em);
-          transform: translateY(-25%) rotate(0.001deg);
-          opacity: 1;
-        }
-        /* Theme variants — dark (default): charcoal bg / white text, light: white bg / dark text. */
-        [data-cursor-marquee-theme='light'] .cursor-marquee__card {
-          background-color: #fff;
-          color: rgb(32, 29, 29);
-        }
-        [data-cursor-marquee-theme='dark'] .cursor-marquee__card {
-          background-color: rgb(32, 29, 29);
-          color: #fff;
-        }
-        @keyframes translateXCursor {
-          to {
-            transform: translateX(-100%);
-          }
-        }
-        .cursor-marquee__text-span {
-          white-space: nowrap;
-          transform-origin: 0;
-          padding: 0.5em 0.25em;
-          font-size: 1.125em;
-          font-weight: 500;
-          letter-spacing: -0.01em;
-          line-height: 1;
-          display: block;
-          position: relative;
-          animation: translateXCursor 10s linear infinite paused;
-          transition: opacity 0.15s ease-in-out 0.25s;
-          opacity: 0;
-        }
-        [data-cursor-marquee-status='active'] .cursor-marquee__text-span {
-          transition: opacity 0.15s ease-in-out 0s;
-          opacity: 1;
-        }
-        .cursor-marquee__text-span.is--duplicate {
-          position: absolute;
-          left: 100%;
-        }
-      `}</style>
-
-      {/*
-        `fixed left-0 top-0 z-[100] pointer-events-none` are Tailwind utilities
-        (shipped in the external CSS bundle, present at first paint). They MUST
-        be here, not only in the styled-jsx `.cursor-marquee` rule below: in dev
-        styled-jsx isn't inlined into the SSR <head>, so its `position: fixed`
-        lands a frame late. Without these utilities this overlay (the first child
-        of the page) renders in-flow for that frame and shoves the first section
-        — and the whole page — down ~24px, then snaps up on hydration. The values
-        duplicate the styled-jsx rule exactly, so there's no conflict.
-      */}
       <div
         ref={cursorRef}
         data-cursor-marquee-status=""

@@ -1,0 +1,45 @@
+.catalogue-drag-cursor {
+  --drag-ink: rgb(49, 46, 46);
+  --drag-reveal: 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 101;
+  pointer-events: none;
+  color: #fff;
+}
+.catalogue-drag-cursor__bubble {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inline-size: 64px;
+  block-size: 64px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--drag-ink);
+  font: normal 400 14px/1.2 var(--font-body, system-ui), sans-serif;
+  clip-path: inset(50% round 100rem);
+  transition: clip-path var(--drag-reveal);
+}
+.catalogue-drag-cursor__dot {
+  position: absolute;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--drag-ink);
+  transform: translate(-50%, -50%) translateX(var(--drag-dot-offset)) scale(0);
+  transition: transform var(--drag-reveal);
+}
+.catalogue-drag-cursor__dot:first-child { --drag-dot-offset: -50px; }
+.catalogue-drag-cursor__dot:last-child { --drag-dot-offset: 50px; }
+.catalogue-drag-cursor[data-visible] .catalogue-drag-cursor__bubble { clip-path: inset(0 round 100rem); }
+.catalogue-drag-cursor[data-visible] .catalogue-drag-cursor__dot {
+  transform: translate(-50%, -50%) translateX(var(--drag-dot-offset)) scale(1);
+}
+.catalogue-drag-cursor[data-visible][data-pressed] .catalogue-drag-cursor__bubble {
+  clip-path: inset(8% round 100rem);
+}
+[data-catalogue-drag-cursor] [data-drag-cursor],
+[data-catalogue-drag-cursor] [data-drag-cursor] * { cursor: none !important; }
+@media (hover: none), (pointer: coarse) {
+  .catalogue-drag-cursor { display: none; }
+}
