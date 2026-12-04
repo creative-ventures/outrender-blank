@@ -1,0 +1,41 @@
+/* Slide typography scales with the 16:9 frame, including in exported decks. */
+@scope (.out-grid[data-format='slides']) {
+  :scope[data-format='slides'] {
+    --slide-type-display: 12cqw;
+    --slide-type-headline: 8.7cqw;
+    --slide-type-title: 5.2cqw;
+    --slide-type-subtitle: 3.35cqw;
+    --slide-type-quote: 4.75cqw;
+    --slide-type-note: 2.05cqw;
+    --slide-type-copy: 1cqw;
+    --slide-title-copy-gap: 1cqw;
+    --slide-supporting-ink: color-mix(in srgb, currentColor 82%, var(--preview-section-background, var(--paper, var(--slide-bg, white))));
+    --type-hero: var(--slide-type-display);
+    --type-big: var(--slide-type-headline);
+    --type-title: var(--slide-type-title);
+    --type-sub: var(--slide-type-subtitle);
+    --type-quote: var(--slide-type-quote);
+    --type-note: var(--slide-type-note);
+    --type-body: var(--slide-type-copy);
+  }
+
+  :scope :is(.hero, .big, .title, .sub, .quote) {
+    font-family: var(--font-display, inherit);
+  }
+
+  :scope .band-cell > :is(h1, h2, h3) + :is(p.body, p.caption) {
+    margin-block-start: var(--slide-title-copy-gap);
+  }
+
+  :scope :is(.quote span, .block i, .band-cell small.label, .band-cell p.caption) {
+    color: var(--slide-supporting-ink);
+  }
+}
+
+:is([data-section-background='primary'], [data-section-background='accent'], [data-section-background='image'])
+  :is(.out-grid[data-format='slides']),
+.out-grid[data-format='slides']:is(
+  [data-section-background='primary'], [data-section-background='accent'], [data-section-background='image']
+) {
+  --slide-supporting-ink: currentColor;
+}

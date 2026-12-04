@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './section-type.css';
+@import './slide-type.css';
 @custom-variant dark (&:where(.dark, .dark *));
 @theme {
   --container-8xl: 88rem;

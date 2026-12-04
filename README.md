@@ -12,6 +12,8 @@ Slides receive a shared upper index and project lockup. The starter derives the 
 
 Custom slide routes can render `SlideFrame` with `background`, `number` (the 1-based rendered position), an optional `className` for layout and export, and `image` for an image background. The frame supplies the field, image scrim, section text colours, index and lockup. Each block keeps its own lower axes. The derived primary tint and shade are design tokens for use inside components.
 
+Catalogue slides use the frame-relative type scale and text spacing in `src/app/slide-type.css`. Supporting text follows the frame palette and keeps the configured foreground on brand and image backgrounds. Existing decks can merge this stylesheet and its `core.css` import through MCP Doctor.
+
 Keep every versioned catalogue file byte-for-byte identical to its release. The placement command verifies the source hashes returned by MCP, and the build verifies them again. Put localized inputs in `src/app/component-props.ts` using the block's documented interface. If the block cannot express the requested content, choose another catalogue block. A user who explicitly asks to change a specific section can authorize a separate project-owned copy. Keep the catalogue release and its placement record intact until the custom copy is ready.
 
 `npm ci` installs the core dependencies. Add component dependencies as you install each block. Run `npm run build` and verify the site or deck in the browser.
