@@ -18,7 +18,9 @@
   display: flex;
   position: absolute;
   overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.75, 0, 0.25, 1);
+  transition-property: clip-path, transform, opacity;
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0.75, 0, 0.25, 1);
   transform: translateY(0%) rotate(0.001deg);
   clip-path: inset(calc(50% - 0.25em) round 50em);
   will-change: clip-path;
