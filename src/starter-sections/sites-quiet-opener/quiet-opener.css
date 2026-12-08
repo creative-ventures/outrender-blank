@@ -1,0 +1,10 @@
+.out-grid[data-format='sites'][data-layout='quiet-opener'] .opener-intro > .label {
+  max-inline-size: 100%;
+  white-space: nowrap;
+}
+
+@media (width < 768px) {
+  .out-grid[data-format='sites'][data-layout='quiet-opener'] {
+    min-block-size: max(32rem, 78svh);
+  }
+}

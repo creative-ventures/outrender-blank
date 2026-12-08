@@ -40,21 +40,30 @@ function BubbleArrow() {
   </svg>
 }
 
-export default function SiteActions({ primary, secondary }) {
+function BubbleAction({ label, href, rank }) {
+  if (rank === 'primary') {
+    return <a className="site-bubble" href={href}>
+      <i aria-hidden="true"><BubbleArrow /></i><strong>{label}</strong><i aria-hidden="true"><BubbleArrow /></i>
+    </a>
+  }
+
+  return <a className="site-quiet magnetic-link" href={href} data-magnetic-cursor-target="">
+    <span className="magnetic-link__inner">{label}
+      <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="m4 2 4 4-4 4" /></svg>
+    </span>
+    <span className="site-quiet-fill" data-magnetic-cursor-bg="" />
+  </a>
+}
+
+export default function SiteActions({ primary, secondary, primaryFirst = false }) {
+  const actions = { primary, secondary }
+  const ranks = primaryFirst ? ['primary', 'secondary'] : ['secondary', 'primary']
   return <div className="site-actions">
     <div className="site-bubble-actions">
-      <a className="site-quiet magnetic-link" href={secondary.href} data-magnetic-cursor-target="">
-        <span className="magnetic-link__inner">{secondary.label}
-          <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="m4 2 4 4-4 4" /></svg>
-        </span>
-        <span className="site-quiet-fill" data-magnetic-cursor-bg="" />
-      </a>
-      <a className="site-bubble" href={primary.href}>
-        <i aria-hidden="true"><BubbleArrow /></i><strong>{primary.label}</strong><i aria-hidden="true"><BubbleArrow /></i>
-      </a>
+      {ranks.map(rank => <BubbleAction key={rank} {...actions[rank]} rank={rank} />)}
     </div>
     <div className="site-arc-actions">
-      <ArcAction {...secondary} rank="secondary" /><ArcAction {...primary} rank="primary" />
+      {ranks.map(rank => <ArcAction key={rank} {...actions[rank]} rank={rank} />)}
     </div>
   </div>
 }

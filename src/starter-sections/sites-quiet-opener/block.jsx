@@ -1,5 +1,6 @@
 import SiteActions from './SiteActions'
 import GridSection from './GridSection'
+import './quiet-opener.css'
 
 const translations = {
   "en": {
@@ -43,6 +44,7 @@ export default function QuietOpener({ locale = 'en' } = {}) {
             <h2 className="title">{copy.title}</h2>
             <p className="body">{copy.body}</p>
             <SiteActions
+              primaryFirst
               primary={{ label: copy.primary, href: 'mailto:hello@example.com?subject=New%20project' }}
               secondary={{ label: copy.secondary, href: 'mailto:hello@example.com?subject=Portfolio' }}
             />
