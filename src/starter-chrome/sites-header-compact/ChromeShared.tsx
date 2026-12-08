@@ -3,6 +3,10 @@ import { useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import brand from './default-logos.json'
 import copy from './chrome-copy.json'
+export function languageName(code: string) {
+  const name = new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code
+  return name.replace(/^\p{L}/u, letter => letter.toLocaleUpperCase(code))
+}
 export function cn(...classes: unknown[]) { return classes.filter(Boolean).join(' ') }
 export function BrandLogo({className = ''}) {
   return <span role="img" aria-label="Logo" className={cn('sc-lockup',className)} style={{maskImage: 'var(--project-lockup, url("'+brand.lockup+'"))'}}>
@@ -27,10 +31,9 @@ export function useChromeLanguage(locales: string[], fallback: string) {
     if (prefixed) segments.splice(1,1)
     router.push((next === fallback ? '' : '/' + next) + (segments.join('/') || '/') + location.search + location.hash)
   }
-  const names = new Intl.DisplayNames([locale], {type:'language'})
   const language = locale.split('-')[0] as keyof typeof copy
   const t = copy[language] ?? copy.en
-  return { t, locale, lh, pathname, handleLanguageChange, names }
+  return { t, locale, lh, pathname, handleLanguageChange }
 }
 export function GuideLines() {
   return <div aria-hidden="true" className="sc-guides">

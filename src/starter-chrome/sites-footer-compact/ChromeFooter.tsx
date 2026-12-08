@@ -7,7 +7,7 @@ import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { useTheme } from 'next-themes'
 import Link from 'next/link'
 import { useContext, useRef, useState } from 'react'
-import { cn, GuideLines, SectionAxis, BrandLogo, useChromeLanguage } from './ChromeShared'
+import { cn, GuideLines, SectionAxis, BrandLogo, languageName, useChromeLanguage } from './ChromeShared'
 import type { ChromeOptions } from './ChromeShared'
 import { defaultLanguages } from './ChromeShared'
 import { ChromeSiteName } from './ChromeSiteName'
@@ -35,10 +35,9 @@ function FooterGuides() {
   )
 }
 
-function PreferenceSelect({ label, value, locale, options, onChange }: {
+function PreferenceSelect({ label, value, options, onChange }: {
   label: string
   value: string
-  locale: string
   options: { value: string; label: string }[]
   onChange: (value: string) => void
 }) {
@@ -53,7 +52,7 @@ function PreferenceSelect({ label, value, locale, options, onChange }: {
       >
         {options.map(option => (
           <option key={option.value} value={option.value}>
-            {option.label.replace(/(^|[\s-])\p{L}/gu, part => part.toLocaleUpperCase(locale))}
+            {option.label}
           </option>
         ))}
       </select>
@@ -78,7 +77,7 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
     document.body.dataset.previewTheme = dark ? 'dark' : 'light'
     preview.classList.toggle('dark',dark)
   }
-  const {t: copy, locale, lh, handleLanguageChange, names} = useChromeLanguage(languages.locales,languages.defaultLocale)
+  const {t: copy, locale, lh, handleLanguageChange} = useChromeLanguage(languages.locales,languages.defaultLocale)
   const t = copy.footer
   const company = name || previewBrand.name || t.company
   const showMark = (registered ?? previewBrand.registered) && !company.endsWith('®')
@@ -159,21 +158,19 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
             </p>
             <div className="sc-preferences flex items-center gap-5 -ms-[0.04em]">
               <PreferenceSelect
-                locale={locale}
                 label={t.languageAria}
                 value={locale}
-                options={languages.locales.map(value => ({ value, label: names.of(value) ?? value }))}
+                options={languages.locales.map(value => ({ value, label: languageName(value) }))}
                 onChange={handleLanguageChange}
               />
               <PreferenceSelect
-                locale={locale}
                 label={t.themeAria}
                 value={previewTheme ?? theme ?? 'system'}
                 options={[
                   { value: 'system', label: t.themeSystem },
                   { value: 'light', label: t.themeLight },
                   { value: 'dark', label: t.themeDark },
-                ]}
+                ].map(option => ({ ...option, label: option.label.replace(/(^|[\s-])\p{L}/gu, part => part.toLocaleUpperCase(locale)) }))}
                 onChange={changeTheme}
               />
             </div>

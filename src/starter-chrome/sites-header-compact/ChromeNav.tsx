@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import gsap from 'gsap'
 import { ChevronDownIcon as ChevronDownMini } from '@heroicons/react/20/solid'
-import { BrandLogo, GuideLines, cn, useChromeLanguage } from './ChromeShared'
+import { BrandLogo, GuideLines, cn, languageName, useChromeLanguage } from './ChromeShared'
 import SiteActions from './SiteActions'
 import type { ChromeOptions } from './ChromeShared'
 import { defaultLanguages } from './ChromeShared'
@@ -141,7 +141,7 @@ function BackIcon() {
 
 export default function ChromeNav({ dropdown = false, languages = defaultLanguages, links, columns, home = '#', name = 'Home', email, primary, secondary }: ChromeOptions) {
   const navRef = useRef<HTMLElement>(null)
-  const { t, locale, lh, pathname, handleLanguageChange, names } = useChromeLanguage(languages.locales, languages.defaultLocale)
+  const { t, locale, lh, pathname, handleLanguageChange } = useChromeLanguage(languages.locales, languages.defaultLocale)
   const menuColumns: NonNullable<ChromeOptions['columns']> = columns ?? t.nav.columns
   const [scrolled, setScrolled] = useState(false)
   const [field, setField] = useState('original')
@@ -855,7 +855,7 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
                     >
                       {languages.locales.map((code) => (
                         <option key={code} value={code}>
-                          {(names.of(code) ?? code).toLocaleLowerCase(locale)}
+                          {languageName(code)}
                         </option>
                       ))}
                     </select>
