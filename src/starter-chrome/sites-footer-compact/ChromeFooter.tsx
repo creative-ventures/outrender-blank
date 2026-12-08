@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { useTheme } from 'next-themes'
 import Link from 'next/link'
-import { useContext, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { cn, GuideLines, SectionAxis, BrandLogo, languageName, useChromeLanguage } from './ChromeShared'
 import type { ChromeOptions } from './ChromeShared'
 import { defaultLanguages } from './ChromeShared'
@@ -68,6 +68,8 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
   const previewBrand = useContext(ChromeSiteName)
   const wrapRef = useRef<HTMLDivElement>(null)
   const {theme, setTheme} = useTheme()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => { setMounted(true) }, [])
   const [previewTheme, setPreviewTheme] = useState<string>()
   function changeTheme(choice: string) {
     const preview = wrapRef.current?.closest('.component-preview')
@@ -165,7 +167,7 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
               />
               <PreferenceSelect
                 label={t.themeAria}
-                value={previewTheme ?? theme ?? 'system'}
+                value={previewTheme ?? (mounted ? theme : undefined) ?? 'system'}
                 options={[
                   { value: 'system', label: t.themeSystem },
                   { value: 'light', label: t.themeLight },
