@@ -40,21 +40,42 @@ function BubbleArrow() {
   </svg>
 }
 
-export default function SiteActions({ primary, secondary }) {
-  return <div className="site-actions">
+function QuietAction({ href, label }) {
+  return <a className="site-quiet magnetic-link" href={href} data-magnetic-cursor-target="">
+    <span className="magnetic-link__inner"><span className="sc-action-label">{label}</span>
+      <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="m4 2 4 4-4 4" /></svg>
+    </span>
+    <span className="site-quiet-fill" data-magnetic-cursor-bg="" />
+  </a>
+}
+
+function BubbleAction({ href, label }) {
+  return <a className="site-bubble" href={href}>
+    <i aria-hidden="true"><BubbleArrow /></i><strong>{label}</strong><i aria-hidden="true"><BubbleArrow /></i>
+  </a>
+}
+
+function ActionPair({ primary, secondary, mobile = false }) {
+  const primaryLabel = mobile ? primary.mobileLabel ?? primary.label : primary.label
+  const secondaryLabel = mobile ? secondary?.mobileLabel ?? secondary?.label : secondary?.label
+  const primaryBubble = <BubbleAction href={primary.href} label={primaryLabel} />
+  const secondaryBubble = secondary && <QuietAction href={secondary.href} label={secondaryLabel} />
+  const primaryArc = <ArcAction href={primary.href} label={primaryLabel} rank="primary" />
+  const secondaryArc = secondary && <ArcAction href={secondary.href} label={secondaryLabel} rank="secondary" />
+
+  return <div className={mobile ? 'site-actions site-actions--mobile' : 'site-actions site-actions--desktop'}>
     <div className="site-bubble-actions">
-      <a className="site-quiet magnetic-link" href={secondary.href} data-magnetic-cursor-target="">
-        <span className="magnetic-link__inner">{secondary.label}
-          <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="m4 2 4 4-4 4" /></svg>
-        </span>
-        <span className="site-quiet-fill" data-magnetic-cursor-bg="" />
-      </a>
-      <a className="site-bubble" href={primary.href}>
-        <i aria-hidden="true"><BubbleArrow /></i><strong>{primary.label}</strong><i aria-hidden="true"><BubbleArrow /></i>
-      </a>
+      {mobile ? <>{primaryBubble}{secondaryBubble}</> : <>{secondaryBubble}{primaryBubble}</>}
     </div>
     <div className="site-arc-actions">
-      <ArcAction {...secondary} rank="secondary" /><ArcAction {...primary} rank="primary" />
+      {mobile ? <>{primaryArc}{secondaryArc}</> : <>{secondaryArc}{primaryArc}</>}
     </div>
   </div>
+}
+
+export default function SiteActions({ primary, secondary }) {
+  return <>
+    <ActionPair primary={primary} secondary={secondary} />
+    <ActionPair primary={primary} secondary={secondary} mobile />
+  </>
 }

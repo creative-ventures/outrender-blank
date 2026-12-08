@@ -81,7 +81,6 @@
 @media (max-width:991px) {
   .sc-category { grid-column:span 4; }
   .sc-dropdown-grid .sc-category, .sc-legal, .sc-preferences { grid-column:1 / -1; }
-  .sc-dropdown-grid { padding-inline:1.5rem; }
 }
 
 .sc-text-link {
@@ -106,4 +105,47 @@ a.sc-text-link:is(:hover,:focus-visible)::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .sc-text-link::after { transition: none; }
+}
+
+.mega-nav .sc-nav-language { margin-inline-start: 1rem; }
+
+@media not all and (min-width: 992px) {
+  .mega-nav { --sc-mobile-gutter: 2.6%; }
+  .mega-nav :is(.mega-nav__container, [data-mobile-nav], .sc-dropdown-grid) {
+    padding-inline: var(--sc-mobile-gutter);
+  }
+  .mega-nav .is--actions { gap: .75rem; }
+  .mega-nav .sc-nav-language { margin-inline-start: auto; }
+  .mega-nav .sc-dropdown-grid :is(.sc-category > span, .sc-category a) { margin-inline-start: 0; }
+  .mega-nav .nav-back-link { width: 2.75rem; height: 2.75rem; padding: 0; }
+  .mega-nav .sc-back-caret {
+    width: 1.75rem;
+    height: 1.75rem;
+    rotate: 90deg;
+    scale: 1.4;
+    transform-origin: 50% 50%;
+    margin-inline-start: -.4rem;
+  }
+  .mega-nav:dir(rtl) .sc-back-caret { rotate: -90deg; }
+  .mega-nav .site-actions { font-size: .875rem; }
+  .mega-nav .site-actions--desktop { display: none; }
+  .mega-nav .site-actions--mobile { display: flex; }
+  .site-actions--mobile :is(.site-bubble-actions, .site-arc-actions) {
+    flex-wrap: nowrap;
+    min-inline-size: 0;
+    gap: .375rem;
+  }
+  .site-actions--mobile :is(a, .arc-window, .magnetic-link__inner) { min-inline-size: 0; }
+  .site-actions--mobile .site-bubble strong { display: block; line-height: var(--bubble-width); padding-inline: .75em; }
+  .site-actions--mobile .site-bubble i { flex: none; }
+  .site-actions--mobile .site-quiet { padding-inline: .5em; }
+  .site-actions--mobile .site-quiet svg { flex: none; }
+  .site-actions--mobile :is(strong, .site-quiet .sc-action-label, .arc-label) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-inline-size: 100%;
+  }
+  .site-actions--mobile .arc-window { overflow: hidden; max-inline-size: 100%; }
+  .site-actions--mobile .site-arc { padding-inline: .65em; }
 }

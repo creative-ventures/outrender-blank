@@ -36,7 +36,7 @@ const navMegaNavBarLogoDesktopWordmark = 'hidden min-[992px]:inline-flex'
 const navMegaNavBarList =
   'mb-0 flex list-none items-center justify-start gap-x-3 gap-y-3 pl-0 max-[992px]:w-full max-[992px]:flex-col max-[992px]:items-stretch max-[992px]:justify-start max-[992px]:gap-x-0 max-[992px]:gap-y-0'
 const navMegaNavBarListActions =
-  'is--actions ms-auto w-auto max-[992px]:ms-0 max-[992px]:mt-4 max-[992px]:w-full max-[992px]:flex-row max-[992px]:flex-wrap max-[992px]:items-center max-[992px]:justify-stretch max-[992px]:gap-x-4 max-[992px]:gap-y-4'
+  'is--actions ms-auto w-auto max-[992px]:ms-0 max-[992px]:mt-4 max-[992px]:w-full max-[992px]:flex-row max-[992px]:items-center'
 const navMegaNavBarLink =
   'flex cursor-pointer items-center justify-start rounded border-0 bg-transparent font-inherit no-underline ' +
   'min-[992px]:px-2.5 min-[992px]:py-1.5 ' +
@@ -44,10 +44,9 @@ const navMegaNavBarLink =
   'group-data-[nav-inverted=true]:text-[var(--nav-ink)] ' +
   'group-data-[nav-scrolled=true]:text-[rgb(32,29,29)] dark:group-data-[nav-scrolled=true]:text-[#f4f4f4] ' +
   'group-data-[menu-open=true]:!text-[rgb(32,29,29)] dark:group-data-[menu-open=true]:!text-[#f4f4f4] ' +
-  'max-[992px]:w-full max-[992px]:rounded-none max-[992px]:border-b max-[992px]:border-b-black/10 max-[992px]:min-h-[3rem] max-[992px]:px-2.5 max-[992px]:py-3 max-[992px]:text-xl ' +
-  'dark:max-[992px]:border-b-white/10'
+  'max-[992px]:w-full max-[992px]:rounded-none max-[992px]:min-h-[3rem] max-[992px]:py-3 max-[992px]:text-xl'
 const navMegaNavBarLinkDropdown = 'max-[992px]:items-center max-[992px]:justify-between'
-const navMegaNavBarLinkBack = 'nav-back-link max-[992px]:border-b-0 max-[992px]:text-base'
+const navMegaNavBarLinkBack = 'nav-back-link'
 const navMegaNavBarLinkLabel =
   'font-[family-name:var(--font-display)] text-[16px] font-medium capitalize tracking-normal leading-none ' +
   'max-[992px]:text-[1.5rem] max-[992px]:font-bold max-[992px]:tracking-[-0.01em] max-[992px]:leading-[1.15] ' +
@@ -58,7 +57,7 @@ const navMegaNavBarLinkIconDropdown = 'max-[992px]:-rotate-90'
 const navMegaNavBarInner =
   'mb-0 flex w-full list-none items-center justify-start gap-x-3 gap-y-3 pl-0 ' +
   'min-[992px]:flex-row min-[992px]:items-center ' +
-  'max-[992px]:fixed max-[992px]:inset-x-0 max-[992px]:bottom-0 max-[992px]:top-[3.25rem] max-[992px]:z-[1] max-[992px]:flex-col max-[992px]:items-stretch max-[992px]:gap-6 max-[992px]:overflow-auto max-[992px]:bg-surface max-[992px]:px-6 max-[992px]:py-8 max-[992px]:opacity-0 max-[992px]:invisible ' +
+  'max-[992px]:fixed max-[992px]:inset-x-0 max-[992px]:bottom-0 max-[992px]:top-[3.25rem] max-[992px]:z-[1] max-[992px]:flex-col max-[992px]:items-stretch max-[992px]:gap-6 max-[992px]:overflow-auto max-[992px]:bg-surface max-[992px]:py-8 max-[992px]:opacity-0 max-[992px]:invisible ' +
   'dark:max-[992px]:bg-ink'
 const navMegaNavBurger =
   'flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-[3px] rounded-none border-0 bg-transparent p-0'
@@ -71,7 +70,7 @@ const navMegaNavBurgerLine =
   'group-data-[nav-scrolled=true]:bg-[rgb(32,29,29)] dark:group-data-[nav-scrolled=true]:bg-[#f4f4f4] ' +
   'group-data-[menu-open=true]:!bg-[rgb(32,29,29)] dark:group-data-[menu-open=true]:!bg-[#f4f4f4]'
 const navMegaNavBack =
-  'absolute left-0 right-0 z-[2] box-border opacity-0 invisible'
+  'absolute start-0 z-[2] opacity-0 invisible'
 const navMegaNavBackdrop =
   'pointer-events-none fixed inset-0 z-0 opacity-0 invisible bg-black/25 max-[992px]:hidden'
 const navMegaNavDropdownWrapper =
@@ -103,7 +102,7 @@ const navMegaNavPanelLink =
 const navMegaNavPanelLinkText = 'sc-text-link'
 const navMegaNavPanelLinkDesc =
   'mt-1 font-[family-name:var(--font-display)] text-[11px] tracking-[0.18em] uppercase text-ink/75 dark:text-surface/75'
-const navMegaNavBarAction = 'list-none max-[992px]:flex-1 max-[992px]:w-full'
+const navMegaNavBarAction = 'list-none min-w-0'
 
 /*
  * The phone layout as a media query: everything below 992px, where the desktop
@@ -131,11 +130,7 @@ function ChevronDownIcon() {
 }
 
 function BackIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 20 20" fill="none" className={navMegaNavBarLinkIcon}>
-      <path d="M11.6665 6.6665L8.33317 9.99984L11.6665 13.3332" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
+  return <ChevronDownMini aria-hidden="true" className="sc-back-caret" />
 }
 
 
@@ -433,7 +428,7 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
     }
 
     function handleEscape(e: KeyboardEvent) {
-      if (e.key !== 'Escape') return
+      if (e.key !== 'Escape' || e.defaultPrevented) return
       if (state.isMobile) {
         state.mobilePanelActive ? closeMobilePanel() : state.mobileMenuOpen && closeMobileMenu()
         return
@@ -829,9 +824,9 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
 
               <ul data-nav-list-item="" className={cn(navMegaNavBarList, navMegaNavBarListActions)}>
                 <li className={navMegaNavBarAction}>
-                  <SiteActions primary={primary ?? {label:t.nav.primaryCta,href:email ? 'mailto:'+email : '#'}} secondary={secondary ?? {label:t.nav.secondaryCta,href:email ? 'mailto:'+email : '#'}} />
+                  <SiteActions primary={primary ?? {label:t.nav.primaryCta,mobileLabel:t.nav.primaryCtaMobile,href:email ? 'mailto:'+email : '#'}} secondary={secondary ?? {label:t.nav.secondaryCta,href:email ? 'mailto:'+email : '#'}} />
                 </li>
-                <li className={cn(navMegaNavBarAction, 'min-[992px]:ms-4 max-[992px]:basis-full max-[992px]:flex-none')}>
+                <li className={cn(navMegaNavBarAction, 'sc-nav-language shrink-0')}>
                   <div className="relative inline-flex items-center">
                     {/* Collapsed display: the locale's own short label + caret.
                         Same color + nav-state behavior as the main menu links. */}
@@ -867,7 +862,6 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
             <div data-mobile-back="" className={navMegaNavBack}>
               <button aria-label={t.nav.backToMenu} className={cn(navMegaNavBarLink, navMegaNavBarLinkBack)}>
                 <BackIcon />
-                <span className={navMegaNavBarLinkLabel}>{t.nav.back}</span>
               </button>
             </div>
           </div>

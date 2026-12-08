@@ -36,3 +36,5 @@
 .arc-label {grid-area:1/1;transform-origin:50% var(--arc-pivot);white-space:nowrap}
 .arc-label + .arc-label {position:absolute;transform:rotate(-20deg)}
 @media(prefers-reduced-motion:reduce){.site-bubble i,.site-bubble svg,.site-bubble strong{transition:none}}
+
+.site-actions--mobile { display: none; }
