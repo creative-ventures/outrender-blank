@@ -1,0 +1,698 @@
+{
+  "en": {
+    "nav": {
+      "items": [
+        {
+          "label": "Highlights",
+          "href": "#"
+        },
+        {
+          "label": "Approach",
+          "href": "#"
+        }
+      ],
+      "menuLabel": "Menu",
+      "menuAria": "Site menu",
+      "columns": [
+        {
+          "eyebrow": "Explore",
+          "links": [
+            {
+              "label": "Selected projects",
+              "href": "#"
+            },
+            {
+              "label": "In progress",
+              "href": "#"
+            },
+            {
+              "label": "Archive",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Process",
+          "links": [
+            {
+              "label": "Discovery",
+              "href": "#"
+            },
+            {
+              "label": "Prototyping",
+              "href": "#"
+            },
+            {
+              "label": "Launch",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Ideas",
+          "links": [
+            {
+              "label": "Field notes",
+              "href": "#"
+            },
+            {
+              "label": "Experiments",
+              "href": "#"
+            },
+            {
+              "label": "Reading list",
+              "href": "#"
+            }
+          ],
+          "tinted": true
+        },
+        {
+          "eyebrow": "Connect",
+          "links": [
+            {
+              "label": "New enquiries",
+              "href": "#"
+            },
+            {
+              "label": "Collaborations",
+              "href": "#"
+            },
+            {
+              "label": "Office hours",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "secondaryCta": "Contact",
+      "primaryCta": "Start a project",
+      "back": "Back",
+      "backToMenu": "back to menu",
+      "languageAria": "Language",
+      "toggleMenu": "toggle menu",
+      "primaryAria": "Primary"
+    },
+    "footer": {
+      "columns": [
+        {
+          "eyebrow": "Services",
+          "links": [
+            {
+              "label": "Brand identity",
+              "href": "#"
+            },
+            {
+              "label": "Web design",
+              "href": "#"
+            },
+            {
+              "label": "Development",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Studio",
+          "links": [
+            {
+              "label": "About us",
+              "href": "#"
+            },
+            {
+              "label": "Our team",
+              "href": "#"
+            },
+            {
+              "label": "Careers",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Resources",
+          "links": [
+            {
+              "label": "Case studies",
+              "href": "#"
+            },
+            {
+              "label": "Journal",
+              "href": "#"
+            },
+            {
+              "label": "Guides",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Legal",
+          "links": [
+            {
+              "label": "Terms of use",
+              "href": "#"
+            },
+            {
+              "label": "Privacy policy",
+              "href": "#"
+            },
+            {
+              "label": "Cookie policy",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "languageAria": "Language",
+      "themeAria": "Theme",
+      "themeSystem": "System",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "company": "Company name",
+      "rights": "All rights reserved."
+    },
+    "homeLabel": "Home"
+  },
+  "ru": {
+    "nav": {
+      "items": [
+        {
+          "label": "Избранное",
+          "href": "#"
+        },
+        {
+          "label": "Подход",
+          "href": "#"
+        }
+      ],
+      "menuLabel": "Меню",
+      "menuAria": "Меню сайта",
+      "columns": [
+        {
+          "eyebrow": "Обзор",
+          "links": [
+            {
+              "label": "Избранные проекты",
+              "href": "#"
+            },
+            {
+              "label": "В работе",
+              "href": "#"
+            },
+            {
+              "label": "Архив",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Процесс",
+          "links": [
+            {
+              "label": "Исследование",
+              "href": "#"
+            },
+            {
+              "label": "Прототипирование",
+              "href": "#"
+            },
+            {
+              "label": "Запуск",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Идеи",
+          "links": [
+            {
+              "label": "Заметки",
+              "href": "#"
+            },
+            {
+              "label": "Эксперименты",
+              "href": "#"
+            },
+            {
+              "label": "Что почитать",
+              "href": "#"
+            }
+          ],
+          "tinted": true
+        },
+        {
+          "eyebrow": "Связь",
+          "links": [
+            {
+              "label": "Новые заявки",
+              "href": "#"
+            },
+            {
+              "label": "Сотрудничество",
+              "href": "#"
+            },
+            {
+              "label": "Часы приёма",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "secondaryCta": "Контакты",
+      "primaryCta": "Начать проект",
+      "back": "Назад",
+      "backToMenu": "назад в меню",
+      "languageAria": "Язык",
+      "toggleMenu": "открыть меню",
+      "primaryAria": "Основное меню"
+    },
+    "footer": {
+      "columns": [
+        {
+          "eyebrow": "Услуги",
+          "links": [
+            {
+              "label": "Айдентика",
+              "href": "#"
+            },
+            {
+              "label": "Веб-дизайн",
+              "href": "#"
+            },
+            {
+              "label": "Разработка",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Студия",
+          "links": [
+            {
+              "label": "О нас",
+              "href": "#"
+            },
+            {
+              "label": "Команда",
+              "href": "#"
+            },
+            {
+              "label": "Вакансии",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Материалы",
+          "links": [
+            {
+              "label": "Кейсы",
+              "href": "#"
+            },
+            {
+              "label": "Журнал",
+              "href": "#"
+            },
+            {
+              "label": "Руководства",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "Документы",
+          "links": [
+            {
+              "label": "Условия использования",
+              "href": "#"
+            },
+            {
+              "label": "Конфиденциальность",
+              "href": "#"
+            },
+            {
+              "label": "Политика cookie",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "languageAria": "Язык",
+      "themeAria": "Тема",
+      "themeSystem": "Системная",
+      "themeLight": "Светлая",
+      "themeDark": "Тёмная",
+      "company": "Название компании",
+      "rights": "Все права защищены."
+    },
+    "homeLabel": "На главную"
+  },
+  "ar": {
+    "nav": {
+      "items": [
+        {
+          "label": "أبرز الأعمال",
+          "href": "#"
+        },
+        {
+          "label": "منهجنا",
+          "href": "#"
+        }
+      ],
+      "menuLabel": "القائمة",
+      "menuAria": "قائمة الموقع",
+      "columns": [
+        {
+          "eyebrow": "استكشف",
+          "links": [
+            {
+              "label": "مشاريع مختارة",
+              "href": "#"
+            },
+            {
+              "label": "قيد العمل",
+              "href": "#"
+            },
+            {
+              "label": "الأرشيف",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "مراحل العمل",
+          "links": [
+            {
+              "label": "الاكتشاف",
+              "href": "#"
+            },
+            {
+              "label": "النماذج الأولية",
+              "href": "#"
+            },
+            {
+              "label": "الإطلاق",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "أفكار",
+          "links": [
+            {
+              "label": "ملاحظات ميدانية",
+              "href": "#"
+            },
+            {
+              "label": "تجارب",
+              "href": "#"
+            },
+            {
+              "label": "قائمة القراءة",
+              "href": "#"
+            }
+          ],
+          "tinted": true
+        },
+        {
+          "eyebrow": "تواصل",
+          "links": [
+            {
+              "label": "استفسارات جديدة",
+              "href": "#"
+            },
+            {
+              "label": "شراكات",
+              "href": "#"
+            },
+            {
+              "label": "ساعات التواصل",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "secondaryCta": "اتصل بنا",
+      "primaryCta": "ابدأ مشروعًا",
+      "back": "رجوع",
+      "backToMenu": "العودة إلى القائمة",
+      "languageAria": "اللغة",
+      "toggleMenu": "فتح القائمة",
+      "primaryAria": "التنقل الرئيسي"
+    },
+    "footer": {
+      "columns": [
+        {
+          "eyebrow": "الخدمات",
+          "links": [
+            {
+              "label": "الهوية البصرية",
+              "href": "#"
+            },
+            {
+              "label": "تصميم المواقع",
+              "href": "#"
+            },
+            {
+              "label": "التطوير",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "الاستوديو",
+          "links": [
+            {
+              "label": "نبذة عنا",
+              "href": "#"
+            },
+            {
+              "label": "فريقنا",
+              "href": "#"
+            },
+            {
+              "label": "الوظائف",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "الموارد",
+          "links": [
+            {
+              "label": "دراسات الحالة",
+              "href": "#"
+            },
+            {
+              "label": "المجلة",
+              "href": "#"
+            },
+            {
+              "label": "الأدلة",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "الشؤون القانونية",
+          "links": [
+            {
+              "label": "شروط الاستخدام",
+              "href": "#"
+            },
+            {
+              "label": "سياسة الخصوصية",
+              "href": "#"
+            },
+            {
+              "label": "سياسة ملفات تعريف الارتباط",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "languageAria": "اللغة",
+      "themeAria": "المظهر",
+      "themeSystem": "حسب النظام",
+      "themeLight": "فاتح",
+      "themeDark": "داكن",
+      "company": "اسم الشركة",
+      "rights": "جميع الحقوق محفوظة."
+    },
+    "homeLabel": "الرئيسية"
+  },
+  "zh": {
+    "nav": {
+      "items": [
+        {
+          "label": "精选",
+          "href": "#"
+        },
+        {
+          "label": "设计方法",
+          "href": "#"
+        }
+      ],
+      "menuLabel": "菜单",
+      "menuAria": "网站菜单",
+      "columns": [
+        {
+          "eyebrow": "探索",
+          "links": [
+            {
+              "label": "精选项目",
+              "href": "#"
+            },
+            {
+              "label": "进行中",
+              "href": "#"
+            },
+            {
+              "label": "档案",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "流程",
+          "links": [
+            {
+              "label": "调研",
+              "href": "#"
+            },
+            {
+              "label": "原型",
+              "href": "#"
+            },
+            {
+              "label": "发布",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "灵感",
+          "links": [
+            {
+              "label": "现场笔记",
+              "href": "#"
+            },
+            {
+              "label": "实验",
+              "href": "#"
+            },
+            {
+              "label": "阅读清单",
+              "href": "#"
+            }
+          ],
+          "tinted": true
+        },
+        {
+          "eyebrow": "联系",
+          "links": [
+            {
+              "label": "新咨询",
+              "href": "#"
+            },
+            {
+              "label": "合作机会",
+              "href": "#"
+            },
+            {
+              "label": "咨询时间",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "secondaryCta": "联系我们",
+      "primaryCta": "启动项目",
+      "back": "返回",
+      "backToMenu": "返回菜单",
+      "languageAria": "语言",
+      "toggleMenu": "打开菜单",
+      "primaryAria": "主导航"
+    },
+    "footer": {
+      "columns": [
+        {
+          "eyebrow": "服务",
+          "links": [
+            {
+              "label": "品牌标识",
+              "href": "#"
+            },
+            {
+              "label": "网页设计",
+              "href": "#"
+            },
+            {
+              "label": "开发",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "工作室",
+          "links": [
+            {
+              "label": "关于我们",
+              "href": "#"
+            },
+            {
+              "label": "团队",
+              "href": "#"
+            },
+            {
+              "label": "招聘",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "资源",
+          "links": [
+            {
+              "label": "案例研究",
+              "href": "#"
+            },
+            {
+              "label": "日刊",
+              "href": "#"
+            },
+            {
+              "label": "指南",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "eyebrow": "法律",
+          "links": [
+            {
+              "label": "使用条款",
+              "href": "#"
+            },
+            {
+              "label": "隐私政策",
+              "href": "#"
+            },
+            {
+              "label": "Cookie 政策",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "languageAria": "语言",
+      "themeAria": "主题",
+      "themeSystem": "跟随系统",
+      "themeLight": "浅色",
+      "themeDark": "深色",
+      "company": "公司名称",
+      "rights": "保留所有权利。"
+    },
+    "homeLabel": "首页"
+  }
+}

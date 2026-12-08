@@ -27,8 +27,10 @@ export function SectionAppearance({ tone = 'original', background, children }: {
   return <div data-section-tone={tone} className={dark ? 'dark' : undefined}>{children}</div>
 }
 
-export function Theme({ initial, locale, page, children }: { initial: string; locale: Locale; page: string; children: ReactNode }) {
+export function Theme({ initial, locale, page, children, showControls }: {
+  initial: string; locale: Locale; page: string; children: ReactNode; showControls: boolean
+}) {
   return <ThemeProvider attribute="data-page-theme" defaultTheme={initial} enableSystem>
-    <Controls locale={locale} page={page} />{children}
+    {showControls && <Controls locale={locale} page={page} />}{children}
   </ThemeProvider>
 }

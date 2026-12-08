@@ -5,6 +5,7 @@ import CursorMarquee from '@/components/CursorMarquee'
 import DragCursor from '@/components/DragCursor'
 import MagneticCursor from '@/components/MagneticCursor'
 import { Theme } from '../theme'
+import { StarterHeader, StarterFooter } from '../site-chrome'
 import settings from '../../../.outrender-project.json'
 import '../core.css'
 import '../section-background.css'
@@ -23,6 +24,9 @@ export async function generateMetadata({ params }: Route): Promise<Metadata> {
   const { locale, page } = await routeFor(params)
   const routes = cards as Record<string, Record<string, { title: string; url: string; width: number; height: number }>>
   const card = routes[locale]?.[page]
+  const language = LOCALES[locale].htmlLang.split('-')[0]
+  const homeArtwork = language === 'ru' ? '/og/ru/home.png' : '/og/en/home.png'
+  const image = card ?? (settings.product === 'sites' && page === '/' ? { url: homeArtwork, width: 1600, height: 1000 } : undefined)
   const blog = settings.product === 'sites' ? blogRoute(page) : null
   const article = blog?.slug ? await readArticle(locale, blog.slug) : null
   const title = page === '/' ? card?.title || meta.title || siteTitle : card?.title || article?.title || siteTitle
@@ -37,8 +41,8 @@ export async function generateMetadata({ params }: Route): Promise<Metadata> {
     robots: { index: crawl, follow: crawl },
     icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png', shortcut: '/favicon.ico' },
     manifest: '/site.webmanifest',
-    openGraph: { title, siteName: siteTitle, description: meta.description, url: canonical, images: card ? [{ url: card.url, width: card.width, height: card.height }] : undefined },
-    twitter: { card: 'summary_large_image', title, description: meta.description, images: card ? [card.url] : undefined },
+    openGraph: { title, siteName: siteTitle, description: meta.description, url: canonical, images: image ? [{ url: image.url, width: image.width, height: image.height }] : undefined },
+    twitter: { card: 'summary_large_image', title, description: meta.description, images: image ? [image.url] : undefined },
   }
 }
 
@@ -48,7 +52,11 @@ export default async function Layout({ children, params }: Route & { children: R
     <html lang={LOCALES[locale].htmlLang} dir={LOCALES[locale].dir} suppressHydrationWarning style={settings.tokens as CSSProperties}>
       {settings.fontStylesheet && <link rel="stylesheet" href={settings.fontStylesheet} precedence="default" />}
       <body>
-        <Theme initial={settings.design.theme} locale={locale} page={page}>{children}</Theme>
+        <Theme initial={settings.design.theme} locale={locale} page={page} showControls={settings.product === 'slides'}>
+          {settings.product === 'sites' && <StarterHeader locale={locale} page={page} />}
+          {children}
+          {settings.product === 'sites' && <StarterFooter locale={locale} page={page} />}
+        </Theme>
         {settings.product === 'sites' && <><MagneticCursor /><CursorMarquee /><DragCursor /></>}
       </body>
     </html>

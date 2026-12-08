@@ -28,6 +28,10 @@ nav [aria-current] { text-decoration: underline; }
   .mega-nav .site-actions :is(.site-bubble-actions, .site-arc-actions) { flex-wrap: nowrap; }
 }
 main { min-height: 85svh; }
+main:has(> [data-starter-intro]) { min-height: 0; }
+@media (width < 992px) {
+  [data-starter-intro] { padding-block-start: 3.25rem; }
+}
 main[data-product='slides'] > * { min-height: 100svh; }
 @media print {
   body > nav { display: none; }

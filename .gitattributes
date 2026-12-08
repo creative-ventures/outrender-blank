@@ -1,2 +1,4 @@
 # Catalogue package files must survive Git checkout without line-ending changes.
 src/blocks/** -text
+src/starter-chrome/** -text
+src/starter-sections/** -text

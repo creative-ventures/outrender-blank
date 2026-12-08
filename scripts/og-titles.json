@@ -1,8 +1,14 @@
 {
   "en": {
-    "/": "Outrender Blank"
+    "/": "Outrender"
   },
   "ru": {
-    "/": "Outrender Blank"
+    "/": "Outrender"
+  },
+  "ar": {
+    "/": "Outrender"
+  },
+  "zh": {
+    "/": "Outrender"
   }
 }
