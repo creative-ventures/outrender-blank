@@ -839,8 +839,7 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
                     <span
                       aria-hidden
                       className={cn(
-                        'pointer-events-none inline-flex items-center gap-[0.4em] font-[family-name:var(--font-display)] text-[14px] tracking-[0.12em] uppercase',
-                        'text-[rgb(32,29,29)] dark:text-[#f4f4f4] group-data-[nav-inverted=true]:text-[var(--nav-ink)] group-data-[nav-scrolled=true]:text-[rgb(32,29,29)] dark:group-data-[nav-scrolled=true]:text-[#f4f4f4] group-data-[menu-open=true]:!text-[rgb(32,29,29)] dark:group-data-[menu-open=true]:!text-[#f4f4f4]',
+                        'pointer-events-none inline-flex items-center gap-[0.4em] font-[family-name:var(--font-display)] text-[14px] tracking-[0.12em] uppercase text-[var(--nav-ink)]'
                       )}
                     >
                       {locale}

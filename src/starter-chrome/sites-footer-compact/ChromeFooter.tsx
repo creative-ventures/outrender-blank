@@ -43,7 +43,7 @@ function PreferenceSelect({ label, value, options, onChange }: {
 }) {
   const selectedLabel = options.find(option => option.value === value)?.label
   return (
-    <div className="relative inline-flex min-w-0 items-center text-ink/65 dark:text-surface/65">
+    <div className="relative inline-flex min-w-0 items-center">
       <select
         aria-label={label}
         value={value}
