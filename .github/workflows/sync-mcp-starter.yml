@@ -1,0 +1,84 @@
+name: Build and sync an MCP starter
+
+on:
+  workflow_call:
+    inputs:
+      brand:
+        type: string
+        required: true
+    outputs:
+      revision:
+        description: Backend commit containing the tested starter, if it changed.
+        value: ${{ jobs.sync.outputs.revision }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.commit.outputs.revision }}
+    steps:
+      - name: Find a published shared starter
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/creative-ventures/outrender-blank/releases/latest --jq .tag_name)
+          [[ "$tag" =~ ^starter-[0-9a-f]{40}$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: backend
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: creative-ventures/outrender-blank
+          ref: refs/tags/${{ steps.upstream.outputs.tag }}
+          fetch-depth: 0
+          path: shared-starter
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble the branded starter
+        id: candidate
+        env:
+          RELEASE_TAG: ${{ steps.upstream.outputs.tag }}
+          STARTER_BRAND: ${{ inputs.brand }}
+        run: |
+          test "$(git -C shared-starter rev-parse HEAD)" = "${RELEASE_TAG#starter-}"
+          node shared-starter/scripts/sync-mcp-starter.mjs backend "$STARTER_BRAND"
+          if ! git -C backend diff --quiet -- app/data/starter.json app/data/starter-source.json; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.candidate.outputs.changed == 'true'
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - name: Check both MCP starter products
+        if: steps.candidate.outputs.changed == 'true'
+        working-directory: backend
+        env:
+          ENV: local
+          PYTHONPATH: .
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pytest
+          python ../shared-starter/scripts/check-mcp-starter.py
+      - name: Record the tested starter
+        if: steps.candidate.outputs.changed == 'true'
+        id: commit
+        working-directory: backend
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.upstream.outputs.tag }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app/data/starter.json app/data/starter-source.json
+          git commit -m "Sync shared starter ${RELEASE_TAG#starter-}"
+          gh auth setup-git
+          git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

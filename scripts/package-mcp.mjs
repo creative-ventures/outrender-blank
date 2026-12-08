@@ -17,9 +17,12 @@ const brandAssets = [
   'public/site.webmanifest', 'public/posters/brand.svg', 'public/posters/brand.png',
   'public/og/en/home.png', 'public/og/ru/home.png',
 ]
-const excluded = new Set(['.outrender-project.json', 'scripts/og-titles.json', 'scripts/package-mcp.mjs'])
+const excluded = new Set([
+  '.outrender-project.json', 'scripts/og-titles.json', 'scripts/package-mcp.mjs',
+  'scripts/sync-mcp-starter.mjs', 'scripts/check-mcp-starter.py',
+])
 for (const path of brandAssets) excluded.add(path)
-const files = Object.fromEntries(snapshot(commit).filter(path => !excluded.has(path)).map(path => [
+const files = Object.fromEntries(snapshot(commit).filter(path => !excluded.has(path) && !path.startsWith('.github/')).map(path => [
   path, execFileSync('git', ['show', commit + ':' + path], { cwd: root, encoding: 'utf8' }),
 ]))
 if (Object.keys(files).some(path => path.startsWith('src/blocks/') || path.startsWith('public/') && path !== 'public/.gitkeep' ||
