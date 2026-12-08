@@ -147,15 +147,21 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
       const surface = opening?.closest('[data-section-background], [data-section-tone]') ?? nav?.closest('[data-section-background], [data-section-tone]')
       if (opening && nav) {
         // The opening section already resolves the project's theme, background and foreground.
-        nav.style.setProperty('--opening-ink', getComputedStyle(opening).color)
+        const appearance = getComputedStyle(opening)
+        nav.style.setProperty('--opening-ink', appearance.color)
+        const paper = appearance.backgroundColor
+        if (paper !== 'rgba(0, 0, 0, 0)') nav.style.setProperty('--opening-paper', paper)
+        else nav.style.removeProperty('--opening-paper')
       } else {
         nav?.style.removeProperty('--opening-ink')
+        nav?.style.removeProperty('--opening-paper')
       }
       setField(surface?.getAttribute('data-section-background') || (opening?.classList.contains('dark') ? 'dark' : surface?.getAttribute('data-section-tone')) || 'original')
     }
     sync()
     const observer = new MutationObserver(sync)
     observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-section-background','data-section-tone','data-page-theme','data-preview-theme','class']})
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-page-theme', 'data-preview-theme'] })
     return () => observer.disconnect()
   }, [pathname])
   useEffect(() => {

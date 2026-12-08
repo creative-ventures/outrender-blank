@@ -10,6 +10,10 @@
   --color-surface: #eaeaea;
   --color-ink: #1a1a1a;
 }
+:root, [data-section-tone] {
+  --site-neutral-paper: light-dark(var(--color-white, #fff), var(--color-black, #000));
+  --site-neutral-ink: light-dark(var(--color-ink, #1a1a1a), var(--color-white, #fff));
+}
 html[data-page-theme="light"] { color-scheme: light; }
 html[data-page-theme="dark"] { color-scheme: dark; }
 body {
@@ -61,6 +65,14 @@ main[data-product='slides'] > * { min-height: 100svh; }
 
 [data-section-tone] { background: var(--color-surface); color: var(--color-ink); }
 [data-section-tone].dark { background: var(--color-ink); color: var(--color-surface); }
+
+body:has(main[data-product='sites']),
+body:has(main[data-product='sites']) [data-section-tone] {
+  background-color: var(--site-neutral-paper);
+  color: var(--site-neutral-ink);
+}
+body:has(main[data-product='sites']) [data-section-tone='light'] { color-scheme: light; }
+body:has(main[data-product='sites']) [data-section-tone='dark'] { color-scheme: dark; }
 
 /* Isolated full-bleed photo sections ship with a dark foreground and scrim.
    In the light treatment reverse their monochrome layers while keeping media in colour. */
