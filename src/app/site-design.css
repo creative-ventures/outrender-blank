@@ -1,0 +1,84 @@
+/* One vertical grid for the page. Section axes and crosses remain local. */
+:where(main[data-product='sites'], .component-preview[data-product='sites']) {
+  position: relative;
+}
+
+:where(main[data-product='sites'], .component-preview[data-product='sites'])::after {
+  --guide-columns: 8;
+  --guide-inset: var(--site-section-inset-inline, max(16px, 2.6%));
+  --guide-gap: var(--grid-gap, 1.5rem);
+  --guide-step: calc((100% + var(--guide-gap)) / var(--guide-columns));
+  --guide-end: calc(var(--guide-step) - var(--guide-gap));
+  content: '';
+  position: absolute;
+  inset: 0 var(--guide-inset);
+  z-index: 6;
+  pointer-events: none;
+  opacity: var(--pw-guide-alpha, .038);
+  mix-blend-mode: difference;
+  background:
+    linear-gradient(white, white) right / 1px 100% no-repeat,
+    repeating-linear-gradient(to right,
+      white 0 1px,
+      transparent 1px max(1px, calc(var(--guide-end) - min(1px, var(--guide-gap)))),
+      white max(1px, calc(var(--guide-end) - min(1px, var(--guide-gap)))) var(--guide-end),
+      transparent var(--guide-end) var(--guide-step));
+}
+
+:where(main[data-product='sites'], .component-preview[data-product='sites'])
+  :is(.out-grid[data-format='sites'] > .ruling, [class~='bg-[var(--pw-guide)]'][class~='top-0'][class~='bottom-0'][class~='w-px']) {
+  /* Keep the box so layout and cross measurements still work. */
+  visibility: hidden;
+}
+
+@media (max-width: 1023px) {
+  :where(main[data-product='sites'], .component-preview[data-product='sites'])::after {
+    --guide-columns: 2;
+    --guide-inset: clamp(16px, 3vw, 40px);
+  }
+}
+
+@media (max-width: 580px) {
+  :where(main[data-product='sites'], .component-preview[data-product='sites'])::after {
+    --guide-columns: 1;
+    --guide-gap: 0px;
+  }
+}
+
+/* Animate the pixels, so the frame's aspect ratio, hit area and rail never move. */
+:where(main[data-product='sites'], .component-preview[data-product='sites'])
+  :is(.sticky-tab__image-wrap, [class*='ShowcaseSlider'][class*='picture'], [data-intro-rail] [data-intro-media],
+      [data-layout='grid-gallery-carousel'] .swiper-slide, [data-slideshow='slide'])
+  img:not(.scheme-image) {
+  scale: 1;
+  filter: none;
+  clip-path: none;
+  transition: none;
+}
+
+/* The detail rail still receives bubbled drag input from its photo. */
+:where(main[data-product='sites'], .component-preview[data-product='sites'])
+  [data-mode='detail'] [class*='ShowcaseSlider'][class*='frame'] [class*='ShowcaseSlider'][class*='picture'] {
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(main[data-product='sites'], .component-preview[data-product='sites'])
+    :is(.sticky-tab__image-wrap, [class*='ShowcaseSlider'][class*='picture'], [data-intro-rail] [data-intro-media],
+        [data-layout='grid-gallery-carousel'] .swiper-slide, [data-slideshow='slide'], [class*='LiquidGlassCarousel'][class*='plate'])
+    img:not(.scheme-image) {
+    transition: scale .26s ease, filter .26s ease, clip-path .26s ease;
+    clip-path: inset(0 round var(--media-radius, 12px));
+  }
+
+  :where(main[data-product='sites'], .component-preview[data-product='sites'])
+    :is(.sticky-tab__image-wrap, [class*='ShowcaseSlider'][class*='picture'], [data-intro-rail] [data-intro-media],
+        [data-layout='grid-gallery-carousel'] .swiper-slide, [data-slideshow='slide']):hover:not(:active)
+    img:not(.scheme-image),
+  :where(main[data-product='sites'], .component-preview[data-product='sites'])
+    [data-glass-hovered] > img {
+    scale: calc(var(--media-hover-frame, 1) * var(--media-hover-image, 1));
+    filter: blur(var(--media-hover-blur, 0px));
+    clip-path: inset(calc((var(--media-hover-image, 1) - 1) * 50%) round var(--media-radius, 12px));
+  }
+}
