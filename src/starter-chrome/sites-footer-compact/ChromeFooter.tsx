@@ -35,9 +35,10 @@ function FooterGuides() {
   )
 }
 
-function PreferenceSelect({ label, value, options, onChange }: {
+function PreferenceSelect({ label, value, locale, options, onChange }: {
   label: string
   value: string
+  locale: string
   options: { value: string; label: string }[]
   onChange: (value: string) => void
 }) {
@@ -50,7 +51,11 @@ function PreferenceSelect({ label, value, options, onChange }: {
         onChange={event => onChange(event.target.value)}
         className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0 [&_option]:text-black [&_option]:normal-case"
       >
-        {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+        {options.map(option => (
+          <option key={option.value} value={option.value}>
+            {option.label.replace(/(^|[\s-])\p{L}/gu, part => part.toLocaleUpperCase(locale))}
+          </option>
+        ))}
       </select>
       <span aria-hidden="true" className="pointer-events-none min-w-[5.5ch] py-[0.375em] pr-[1.5em] font-[family-name:var(--font-display)] text-[14px] tracking-[0.18em] uppercase peer-focus-visible:underline peer-focus-visible:underline-offset-[.25em]">
         {selectedLabel}
@@ -154,12 +159,14 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
             </p>
             <div className="sc-preferences flex items-center gap-5 -ms-[0.04em]">
               <PreferenceSelect
+                locale={locale}
                 label={t.languageAria}
                 value={locale}
                 options={languages.locales.map(value => ({ value, label: names.of(value) ?? value }))}
                 onChange={handleLanguageChange}
               />
               <PreferenceSelect
+                locale={locale}
                 label={t.themeAria}
                 value={previewTheme ?? theme ?? 'system'}
                 options={[

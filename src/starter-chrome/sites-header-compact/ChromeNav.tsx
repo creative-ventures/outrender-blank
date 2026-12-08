@@ -855,7 +855,7 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
                     >
                       {languages.locales.map((code) => (
                         <option key={code} value={code}>
-                          {names.of(code)}
+                          {(names.of(code) ?? code).toLocaleLowerCase(locale)}
                         </option>
                       ))}
                     </select>
