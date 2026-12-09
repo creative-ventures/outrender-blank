@@ -3,7 +3,8 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { ThemeProvider, useTheme } from 'next-themes'
 import { localizeHref, LOCALE_CODES, LOCALES, type Locale } from '@/locales/registry'
-import type { SectionBackground } from './section-backgrounds'
+import type { CSSProperties } from 'react'
+import type { ImageForeground, SectionBackground, SectionImage } from './section-backgrounds'
 
 export type { SectionBackground } from './section-backgrounds'
 
@@ -18,17 +19,29 @@ function Controls({ locale, page }: { locale: Locale; page: string }) {
   </nav>
 }
 
-export function SectionAppearance({ tone = 'original', background, children }: {
-  tone?: 'original' | 'light' | 'dark'; background?: SectionBackground; children: ReactNode
+export function SectionAppearance({ tone = 'original', background, imageForeground, image, children }: {
+  tone?: 'original' | 'light' | 'dark'
+  background?: SectionBackground
+  imageForeground?: ImageForeground
+  image?: SectionImage
+  children: ReactNode
 }) {
   const { resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   useEffect(() => { setMounted(true) }, [])
 
-  if (background) return <div data-section-background={background}>{children}</div>
+  if (background === 'image' && image) {
+    return <div data-section-background="image" data-section-image-foreground={imageForeground} data-section-image-layer="">
+      <span data-section-image-media="" aria-hidden="true"
+        style={{ backgroundImage: `url(${JSON.stringify(image.src)})`, opacity: image.opacity }} />
+      {image.overlay && <span data-section-image-overlay="" aria-hidden="true" style={{ background: image.overlay } as CSSProperties} />}
+      {children}
+    </div>
+  }
+  if (background) return <div data-section-background={background} data-section-image-foreground={imageForeground}>{children}</div>
   // The saved page theme is available only in the browser. Keep the first render stable.
   const dark = tone === 'dark' || (tone === 'original' && mounted && resolvedTheme === 'dark')
-  return <div data-section-tone={tone} className={dark ? 'dark' : undefined}>{children}</div>
+  return <div data-section-tone={tone} data-section-image-foreground={imageForeground} className={dark ? 'dark' : undefined}>{children}</div>
 }
 
 export function Theme({ initial, locale, page, children, showControls }: {

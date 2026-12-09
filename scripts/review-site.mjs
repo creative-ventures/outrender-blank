@@ -65,6 +65,10 @@ function chromeState() {
     return (Math.max(...levels) + .05) / (Math.min(...levels) + .05)
   }
   const field = background(opening)
+  const imageBacked = expected === 'image' || opening.matches('[data-blend-media="bleed"]') ||
+    Boolean(opening.querySelector('[data-section-photo], .editorial-spread__research-backdrop img')) ||
+    Boolean(opening.querySelector(':scope > .absolute.inset-0 > :is(img, picture, video)'))
+  const transparent = rgba(getComputedStyle(nav.firstElementChild).backgroundColor)[3] === 0
   const controls = [...nav.querySelectorAll('a, button, select')].filter(element => {
     const style = getComputedStyle(element)
     const box = element.getBoundingClientRect()
@@ -74,6 +78,7 @@ function chromeState() {
     // Primary button appearance comes from the approved binding; the ordinary
     // chrome still needs to read against the opening surface.
     if (element.matches('.site-bubble, .site-arc.primary')) return []
+    if (imageBacked && transparent && rgba(getComputedStyle(element).backgroundColor)[3] === 0) return []
     const label = element.getAttribute('aria-label') || element.innerText.trim()
     const style = getComputedStyle(element)
     const bars = element.querySelectorAll('[data-burger-line]')
@@ -82,7 +87,7 @@ function chromeState() {
     const contrast = ratio(rgba(ink), background(element, field))
     return contrast < (isIcon ? 3 : 4.5) ? [{ label, ratio: contrast.toFixed(2) }] : []
   })
-  return { expected, actual, lowContrast, visibleControls: controls.length }
+  return { expected, actual, imageBacked, lowContrast, visibleControls: controls.length }
 }
 
 async function browserReview(page, path, tag, config, device, theme) {
@@ -128,7 +133,7 @@ async function browserReview(page, path, tag, config, device, theme) {
   requireCheck(header?.visibleControls, where + ' has no visible catalogue header controls')
   requireCheck(header?.actual === header?.expected, where + ' header uses ' + header?.actual + ' above ' + header?.expected)
   for (const control of header?.lowContrast ?? []) requireCheck(false, where + ' header contrast: ' + control.label + ' ' + control.ratio + ':1')
-  if (header?.expected === 'image') requireCheck(config.imageHeaderReviewed?.[device]?.[theme] === true,
+  if (header?.imageBacked) requireCheck(config.imageHeaderReviewed?.[device]?.[theme] === true,
     where + ' needs a visual contrast review of the actual image behind the header')
 }
 

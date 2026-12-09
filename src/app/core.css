@@ -34,9 +34,6 @@ nav [aria-current] { text-decoration: underline; }
 }
 main { min-height: 85svh; }
 main:has(> [data-starter-intro]) { min-height: 0; }
-@media (width < 992px) {
-  [data-starter-intro] { padding-block-start: 3.25rem; }
-}
 main[data-product='slides'] > * { min-height: 100svh; }
 @media print {
   body > nav { display: none; }
@@ -74,22 +71,6 @@ body:has(main[data-product='sites']) [data-section-tone] {
 }
 body:has(main[data-product='sites']) [data-section-tone='light'] { color-scheme: light; }
 body:has(main[data-product='sites']) [data-section-tone='dark'] { color-scheme: dark; }
-
-/* Isolated full-bleed photo sections ship with a dark foreground and scrim.
-   In the light treatment reverse their monochrome layers while keeping media in colour. */
-[data-section-tone='light'] > section.dark,
-[data-section-tone='light'] > div > section.dark {
-  filter: invert(1) hue-rotate(180deg);
-}
-[data-section-tone='light'] > section.dark :is(img, video, canvas),
-[data-section-tone='light'] > div > section.dark :is(img, video, canvas) {
-  filter: invert(1) hue-rotate(180deg);
-}
-
-[data-section-tone='light'] [data-blend-media='bleed'] { background: var(--color-surface); }
-[data-section-tone='dark'] [data-blend-media='bleed'] { background: var(--color-ink); }
-[data-section-tone='light'] [data-blend-media='bleed'] > div:first-child,
-[data-section-tone='dark'] [data-blend-media='bleed'] > div:first-child { opacity: .72; }
 
 .core-blog {
   max-width: 70ch;

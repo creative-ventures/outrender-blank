@@ -134,7 +134,7 @@ function BackIcon() {
 }
 
 
-export default function ChromeNav({ dropdown = false, languages = defaultLanguages, links, columns, home = '#', name = 'Home', email, primary, secondary }: ChromeOptions) {
+export default function ChromeNav({ dropdown = false, languages = defaultLanguages, links, columns, home = '#', name = 'Home', email, primary, secondary, openingForeground }: ChromeOptions) {
   const navRef = useRef<HTMLElement>(null)
   const { t, locale, lh, pathname, handleLanguageChange } = useChromeLanguage(languages.locales, languages.defaultLocale)
   const menuColumns: NonNullable<ChromeOptions['columns']> = columns ?? t.nav.columns
@@ -149,12 +149,8 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
         // The opening section already resolves the project's theme, background and foreground.
         const appearance = getComputedStyle(opening)
         nav.style.setProperty('--opening-ink', appearance.color)
-        const paper = appearance.backgroundColor
-        if (paper !== 'rgba(0, 0, 0, 0)') nav.style.setProperty('--opening-paper', paper)
-        else nav.style.removeProperty('--opening-paper')
       } else {
         nav?.style.removeProperty('--opening-ink')
-        nav?.style.removeProperty('--opening-paper')
       }
       setField(surface?.getAttribute('data-section-background') || (opening?.classList.contains('dark') ? 'dark' : surface?.getAttribute('data-section-tone')) || 'original')
     }
@@ -774,7 +770,7 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
   }, [pathname])
 
   return (
-    <nav ref={navRef} aria-label={t.nav.primaryAria} data-menu-wrap="" data-menu-open="false" data-nav-inverted="true" data-nav-field={field === 'light' ? undefined : field} data-nav-scrolled={scrolled ? 'true' : undefined} className={cn('mega-nav group', navMegaNavRoot)}>
+    <nav ref={navRef} aria-label={t.nav.primaryAria} data-menu-wrap="" data-menu-open="false" data-nav-inverted="true" data-overlay-header="" data-opening-foreground={openingForeground} data-nav-field={field === 'light' ? undefined : field} data-nav-scrolled={scrolled ? 'true' : undefined} className={cn('mega-nav group', navMegaNavRoot)}>
       <div className={cn(navMegaNavBar, 'box-border w-full')}>
         <div className="mega-nav__container sc-container box-border flex h-[3.25rem] w-full shrink-0 items-center justify-between py-[0.5em]">
           <div className={cn('sc-bar', navMegaNavBarStart)}>

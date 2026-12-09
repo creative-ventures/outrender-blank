@@ -61,11 +61,6 @@
   --color-surface: var(--preview-section-text);
 }
 
-/* Keep full-bleed media visible while letting the chosen section colour show through. */
-[data-section-background] > section > .absolute.inset-0:has(:is(img, video, picture)) {
-  opacity: 0.25;
-}
-
 [data-section-background] > section:has(> .absolute.inset-0 :is(img, video, picture))
   :where([class~='text-white']):not([class*='mix-blend']) {
   color: var(--preview-section-text);
@@ -91,9 +86,9 @@
 
 
 [data-slide-frame][data-section-background='image'],
-[data-section-background='image']:not([data-slide-frame]) > :is(section, .out-gallery-section) {
-  --image-scrim: color-mix(in srgb, var(--preview-section-background) 70%, transparent);
-  background-image: linear-gradient(var(--image-scrim), var(--image-scrim)), var(--section-image, none);
+[data-section-background='image']:not([data-slide-frame], [data-section-image-layer]) > :is(section, .out-gallery-section, .out-editorial-spread) {
+  border-radius: 0;
+  background-image: var(--section-image-overlay, none), var(--section-image, none);
   background-size: cover;
   background-position: center;
 }
@@ -102,4 +97,54 @@
 [data-section-background='primary'] .site-bubble strong {
   background: var(--primary-foreground);
   color: var(--primary);
+}
+
+/* The first screen and transparent header can share an explicit photo foreground. */
+[data-section-image-foreground='light'] { --photo-foreground: var(--color-white, #fff); }
+[data-section-image-foreground='dark'] { --photo-foreground: var(--section-image-dark-ink, #1a1a1a); }
+[data-section-image-foreground] > :is(section, .out-gallery-section, .out-editorial-spread) {
+  --preview-section-text: var(--photo-foreground);
+  --site-type-description: var(--photo-foreground);
+  color: var(--photo-foreground) !important;
+}
+
+[data-section-image-foreground] > section
+  :is(h1, h2, h3, p, [data-section-description], [data-hl-char]):where([class*='text-white'], [class*='text-ink'], [class*='text-surface'], [data-hl-char]) {
+  color: var(--photo-foreground) !important;
+  mix-blend-mode: normal;
+}
+
+[data-section-image-layer] {
+  position: relative;
+  isolation: isolate;
+  border-radius: 0;
+  background-color: var(--section-paper);
+}
+[data-section-image-layer] > :is(section, .out-gallery-section, .out-editorial-spread) {
+  background-color: transparent !important;
+  background-image: none;
+  border-radius: 0;
+}
+[data-section-image-layer] > :is(section, .out-editorial-spread) :is([data-section-photo], .editorial-spread__research-backdrop),
+[data-section-image-layer] > section > .absolute.inset-0:has(> :is(img, picture, video)) {
+  visibility: hidden;
+}
+[data-section-image-layer] > :is([data-section-image-media], [data-section-image-overlay]) {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  border-radius: 0;
+}
+
+section:has(> [data-section-photo], > .absolute.inset-0 > :is(img, picture, video)),
+section > :is([data-section-photo], .absolute.inset-0):has(> :is(img, picture, video)),
+section > :is([data-section-photo], .absolute.inset-0) > :is(img, picture, video) {
+  border-radius: 0;
+}
+
+[data-section-background='image'] > section > [aria-hidden][class~='mix-blend-soft-light'] {
+  display: none;
 }

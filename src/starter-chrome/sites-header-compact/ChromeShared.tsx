@@ -48,6 +48,7 @@ export function SectionAxis() {
 export const defaultLanguages = {locales:LOCALE_CODES,defaultLocale:DEFAULT_LOCALE as string}
 type ChromeLink = { label: string; href: string; mobileLabel?: string; note?: string }
 export type ChromeOptions = {
+  openingForeground?: 'light' | 'dark'
   dropdown?: boolean; wordmark?: boolean; languages?: typeof defaultLanguages
   links?: ChromeLink[]; columns?: {eyebrow:string; tinted?:boolean; links:ChromeLink[]}[]
   home?: string; name?: string; registered?: boolean; email?: string; primary?: ChromeLink; secondary?: ChromeLink

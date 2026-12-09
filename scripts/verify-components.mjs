@@ -42,7 +42,7 @@ export function readPlacements(source) {
 export function renderPlacements(rows) {
   const paths = [...new Set(rows.map(row => row.entrypoint))]
   const imports = paths.map((path, i) => 'import Block' + i + ' from ' + JSON.stringify('@/' + path.slice(4)))
-  const entries = rows.map(row => '  { page: ' + JSON.stringify(row.page) + ', instance: ' +
+  const entries = rows.map(row => '  { id: ' + JSON.stringify(row.id) + ', page: ' + JSON.stringify(row.page) + ', instance: ' +
     JSON.stringify(row.instance) + ', tone: ' + JSON.stringify(row.tone || 'original') + (row.background ? ', background: ' + JSON.stringify(row.background) : '') +
     ', Block: Block' + paths.indexOf(row.entrypoint) + ' }')
   return [prefix + JSON.stringify(rows), ...imports, 'export const installed = [', entries.join(',\n'), ']', ''].join('\n')
