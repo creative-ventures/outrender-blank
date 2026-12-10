@@ -16,6 +16,9 @@ const temporary = mkdtempSync(join(tmpdir(), 'mcp-starter-'))
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' })
 const read = (directory, file) => JSON.parse(readFileSync(join(directory, file), 'utf8'))
 const write = (file, value) => writeFileSync(join(data, file), JSON.stringify(value, null, 2) + '\n')
+const packageStarter = (...args) => execFileSync(
+  process.execPath, [join(root, 'scripts/package-mcp.mjs'), temporary, ...args], { cwd: root },
+)
 const starter = 'starter.json'
 const metadata = 'starter-source.json'
 
@@ -36,12 +39,12 @@ function merge(path, local, base, upstream) {
   const result = spawnSync('git', ['merge-file', '-p', 'local', 'base', 'upstream'], {
     cwd: temporary, encoding: 'utf8',
   })
-  if (result.status !== 0) throw new Error(`Merge the shared and Sitify changes in ${path} before publishing.`)
+  if (result.status !== 0) throw new Error(`Merge the shared and ${brand} changes in ${path} before publishing.`)
   return result.stdout
 }
 
 try {
-  execFileSync(process.execPath, [join(root, 'scripts/package-mcp.mjs'), temporary], { cwd: root })
+  packageStarter()
   const source = read(temporary, metadata)
   const currentSource = read(data, metadata)
   const base = brand === 'sitify' ? currentSource.upstream?.commit : currentSource.commit
@@ -49,11 +52,21 @@ try {
   git('merge-base', '--is-ancestor', base, source.commit)
 
   const upstream = read(temporary, starter)
+  const local = read(data, starter)
   if (brand === 'outrender') {
-    write(starter, upstream)
-    write(metadata, source)
+    if (base !== source.commit) {
+      // Package the pinned base so generated files are compared in the same form.
+      packageStarter(base)
+      const previous = read(temporary, starter)
+      const merged = {}
+      for (const path of new Set([...Object.keys(upstream), ...Object.keys(local)])) {
+        const value = merge(path, local[path], previous[path], upstream[path])
+        if (value !== undefined) merged[path] = value
+      }
+      write(starter, merged)
+      write(metadata, source)
+    }
   } else {
-    const local = read(data, starter)
     const basePaths = new Set(git('ls-tree', '-r', '--name-only', base).trim().split('\n'))
     const paths = new Set([...Object.keys(local), ...Object.keys(upstream).filter(isShared)])
     const merged = {}

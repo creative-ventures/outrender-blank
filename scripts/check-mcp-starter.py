@@ -5,25 +5,27 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from app.api.v1.projects import effective_design
-from app.services import starter
 
+def check_starters(workspace):
+    # Backend imports can initialize local storage on runners without /data.
+    os.environ.setdefault("STORAGE_ROOT", str(workspace / "storage"))
+    from app.api.v1.projects import effective_design
+    from app.services import starter
 
-project = {
-    "id": 42,
-    "revision": 1,
-    "name": "Starter verification",
-    "design": effective_design({
-        "languages": {
-            "locales": ["ru-RU", "en-US", "ar-SA", "zh-CN"],
-            "defaultLocale": "ru-RU",
-        },
-    }),
-}
+    project = {
+        "id": 42,
+        "revision": 1,
+        "name": "Starter verification",
+        "design": effective_design({
+            "languages": {
+                "locales": ["ru-RU", "en-US", "ar-SA", "zh-CN"],
+                "defaultLocale": "ru-RU",
+            },
+        }),
+    }
 
-for product in ("sites", "slides"):
-    with tempfile.TemporaryDirectory(prefix=f"mcp-{product}-") as directory:
-        root = Path(directory)
+    for product in ("sites", "slides"):
+        root = workspace / product
         for path, content in starter.build(project, product)["files"].items():
             target = root / path
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -35,3 +37,8 @@ for product in ("sites", "slides"):
                 check=True,
                 env={**os.environ, "NEXT_TELEMETRY_DISABLED": "1"},
             )
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(prefix="mcp-starter-") as directory:
+        check_starters(Path(directory))

@@ -7,7 +7,9 @@ import { readPlacements } from './verify-components.mjs'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const output = resolve(process.argv[2] || root + '../outrender-back-fastapi/app/data')
 const snapshot = commit => execFileSync('git', ['ls-tree', '-r', '--name-only', commit], { cwd: root, encoding: 'utf8' }).trim().split('\n')
-const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
+const commit = execFileSync('git', ['rev-parse', '--verify', '--end-of-options', `${process.argv[3] || 'HEAD'}^{commit}`], {
+  cwd: root, encoding: 'utf8',
+}).trim()
 
 // The MCP file payload is text. Keep the approved default brand files in a
 // separate encoded bundle that predev/prebuild can unpack into public/.
