@@ -160,11 +160,12 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
           <SectionAxis />
           <div className={cn('sc-grid gap-y-4 lg:gap-y-0 pt-8 items-center', wordmark ? 'pb-14 lg:pb-20' : 'pb-8')}>
             <p className="sc-legal font-[family-name:var(--font-display)] text-[11px] tracking-[0.18em] uppercase">
-              © {new Date().getFullYear()} {company}{showMark && '®'}. {t.rights}
+              <bdi dir="ltr">© {new Date().getFullYear()}</bdi>{' '}
+              <bdi>{company.replace(/\.(?=®?$)/, '')}{showMark && '®'}</bdi>. {t.rights}
               {credit && (
                 <>
                   {' '}
-                  <bdi>
+                  <bdi className="rtl:whitespace-nowrap">
                     {credit.prefix}{' '}
                     <a href={credit.href} target="_blank" rel="noopener noreferrer" dir="ltr" className="sc-text-link">
                       {credit.label}
