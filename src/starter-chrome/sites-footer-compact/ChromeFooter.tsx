@@ -165,7 +165,7 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
               {credit && (
                 <>
                   {' '}
-                  <a href={credit.href} dir="auto" className="sc-text-link normal-case">
+                  <a href={credit.href} dir="auto" className="sc-text-link">
                     {credit.label}
                   </a>
                 </>
