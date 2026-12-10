@@ -6,7 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { useTheme } from 'next-themes'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { cn, GuideLines, SectionAxis, BrandLogo, languageName, useChromeLanguage } from './ChromeShared'
 import type { ChromeOptions } from './ChromeShared'
@@ -66,7 +65,7 @@ function PreferenceSelect({ label, value, options, onChange }: {
 }
 
 type FooterOptions = ChromeOptions & {
-  credit?: { label: ReactNode; href: string }
+  credit?: { prefix: string; label: string; suffix?: string; href: string }
 }
 
 export default function ChromeFooter({ wordmark = true, languages = defaultLanguages, name, registered, links, columns, email, credit }: FooterOptions) {
@@ -165,9 +164,11 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
               {credit && (
                 <>
                   {' '}
-                  <a href={credit.href} dir="auto" className="sc-text-link">
-                    {credit.label}
-                  </a>
+                  <bdi>
+                    {credit.prefix}{' '}
+                    <a href={credit.href} dir="ltr" className="sc-text-link">{credit.label}</a>
+                    {credit.suffix}
+                  </bdi>
                 </>
               )}
             </p>

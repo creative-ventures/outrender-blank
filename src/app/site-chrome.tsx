@@ -38,9 +38,9 @@ const madeWith: Record<string, string> = {
 export function StarterFooter({ locale, page }: Route) {
   const language = locale.split('-')[0]
   const brand = 'Outrender'
-  const label = <>{madeWith[language] ?? madeWith.en} <bdi dir="ltr">{brand}®</bdi>{language === 'zh' && ' 制作'}</>
   return <SectionAppearance>
     <FooterCompact {...componentProps(page, 'sites-footer-compact', locale)}
-      credit={{ label, href: 'https://www.outrender.net/' }} />
+      credit={{ prefix: madeWith[language] ?? madeWith.en, label: brand + '®',
+        suffix: language === 'zh' ? ' 制作' : undefined, href: 'https://www.outrender.net/' }} />
   </SectionAppearance>
 }
