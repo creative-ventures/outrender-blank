@@ -166,7 +166,9 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
                   {' '}
                   <bdi>
                     {credit.prefix}{' '}
-                    <a href={credit.href} dir="ltr" className="sc-text-link">{credit.label}</a>
+                    <a href={credit.href} target="_blank" rel="noopener noreferrer" dir="ltr" className="sc-text-link">
+                      {credit.label}
+                    </a>
                     {credit.suffix}
                   </bdi>
                 </>
