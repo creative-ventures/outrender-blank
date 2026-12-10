@@ -64,8 +64,15 @@ function PreferenceSelect({ label, value, options, onChange }: {
   )
 }
 
+const madeWith: Record<string, string> = {
+  en: 'Made with',
+  ru: 'Сделано с',
+  ar: 'صُنع باستخدام',
+  zh: '使用',
+}
+
 type FooterOptions = ChromeOptions & {
-  credit?: { prefix: string; label: string; suffix?: string; href: string }
+  credit?: { brand: string; russianBrand?: string; href: string }
 }
 
 export default function ChromeFooter({ wordmark = true, languages = defaultLanguages, name, registered, links, columns, email, credit }: FooterOptions) {
@@ -84,6 +91,8 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
     preview.classList.toggle('dark',dark)
   }
   const {t: copy, locale, lh, handleLanguageChange} = useChromeLanguage(languages.locales,languages.defaultLocale)
+  const language = locale.split('-')[0]
+  const creditBrand = language === 'ru' ? credit?.russianBrand ?? credit?.brand : credit?.brand
   const t = copy.footer
   const company = name || previewBrand.name || t.company
   const showMark = (registered ?? previewBrand.registered) && !company.endsWith('®')
@@ -166,11 +175,11 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
                 <>
                   {' '}
                   <bdi className="rtl:whitespace-nowrap">
-                    {credit.prefix}{' '}
+                    {madeWith[language] ?? madeWith.en}{' '}
                     <a href={credit.href} target="_blank" rel="noopener noreferrer" dir="ltr" className="sc-text-link">
-                      {credit.label}
+                      {creditBrand}®
                     </a>
-                    {credit.suffix}
+                    {language === 'zh' && ' 制作'}
                   </bdi>
                 </>
               )}

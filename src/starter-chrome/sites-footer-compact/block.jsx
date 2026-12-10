@@ -5,5 +5,6 @@ import { showsRegisteredMark } from './registered'
 import ChromeFooter from './ChromeFooter'
 
 export default function FooterCompact(props) {
-  return <ChromeFooter {...props} name={siteTitle} registered={showsRegisteredMark(binding.design, defaults.lockup)} wordmark={false} />
+  return <ChromeFooter {...props} name={siteTitle} registered={showsRegisteredMark(binding.design, defaults.lockup)} wordmark={false}
+    credit={{ brand: 'Outrender', href: 'https://www.outrender.net/' }} />
 }
