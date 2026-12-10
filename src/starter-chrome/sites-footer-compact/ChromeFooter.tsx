@@ -160,16 +160,17 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
               state, a line invented for the client is not. */}
           <SectionAxis />
           <div className={cn('sc-grid gap-y-4 lg:gap-y-0 pt-8 items-center', wordmark ? 'pb-14 lg:pb-20' : 'pb-8')}>
-            <div className="sc-legal font-[family-name:var(--font-display)] text-[11px] tracking-[0.18em]">
-              <p className="uppercase">
-                © {new Date().getFullYear()} {company}{showMark && '®'}. {t.rights}
-              </p>
+            <p className="sc-legal font-[family-name:var(--font-display)] text-[11px] tracking-[0.18em] uppercase">
+              © {new Date().getFullYear()} {company}{showMark && '®'}. {t.rights}
               {credit && (
-                <a href={credit.href} dir="auto" className="sc-text-link mt-2 block w-fit">
-                  {credit.label}
-                </a>
+                <>
+                  {' '}
+                  <a href={credit.href} dir="auto" className="sc-text-link normal-case">
+                    {credit.label}
+                  </a>
+                </>
               )}
-            </div>
+            </p>
             <div className="sc-preferences flex items-center gap-5 -ms-[0.04em]">
               <PreferenceSelect
                 label={t.languageAria}
