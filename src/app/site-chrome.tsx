@@ -28,8 +28,19 @@ export function StarterHeader({ locale, page }: Route) {
   </header>
 }
 
+const madeWith: Record<string, string> = {
+  en: 'Made with',
+  ru: 'Сделано с',
+  ar: 'صُنع باستخدام',
+  zh: '使用',
+}
+
 export function StarterFooter({ locale, page }: Route) {
+  const language = locale.split('-')[0]
+  const brand = 'Outrender'
+  const label = <>{madeWith[language] ?? madeWith.en} <bdi dir="ltr">{brand}®</bdi>{language === 'zh' && ' 制作'}</>
   return <SectionAppearance>
-    <FooterCompact {...componentProps(page, 'sites-footer-compact', locale)} />
+    <FooterCompact {...componentProps(page, 'sites-footer-compact', locale)}
+      credit={{ label, href: 'https://www.outrender.net/' }} />
   </SectionAppearance>
 }

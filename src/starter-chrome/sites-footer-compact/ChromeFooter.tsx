@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { useTheme } from 'next-themes'
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { cn, GuideLines, SectionAxis, BrandLogo, languageName, useChromeLanguage } from './ChromeShared'
 import type { ChromeOptions } from './ChromeShared'
@@ -64,7 +65,11 @@ function PreferenceSelect({ label, value, options, onChange }: {
   )
 }
 
-export default function ChromeFooter({ wordmark = true, languages = defaultLanguages, name, registered, links, columns, email }: ChromeOptions) {
+type FooterOptions = ChromeOptions & {
+  credit?: { label: ReactNode; href: string }
+}
+
+export default function ChromeFooter({ wordmark = true, languages = defaultLanguages, name, registered, links, columns, email, credit }: FooterOptions) {
   const previewBrand = useContext(ChromeSiteName)
   const wrapRef = useRef<HTMLDivElement>(null)
   const {theme, setTheme} = useTheme()
@@ -155,9 +160,16 @@ export default function ChromeFooter({ wordmark = true, languages = defaultLangu
               state, a line invented for the client is not. */}
           <SectionAxis />
           <div className={cn('sc-grid gap-y-4 lg:gap-y-0 pt-8 items-center', wordmark ? 'pb-14 lg:pb-20' : 'pb-8')}>
-            <p className="sc-legal font-[family-name:var(--font-display)] text-[11px] tracking-[0.18em] uppercase">
-              © {new Date().getFullYear()} {company}{showMark && '®'}. {t.rights}
-            </p>
+            <div className="sc-legal font-[family-name:var(--font-display)] text-[11px] tracking-[0.18em]">
+              <p className="uppercase">
+                © {new Date().getFullYear()} {company}{showMark && '®'}. {t.rights}
+              </p>
+              {credit && (
+                <a href={credit.href} dir="auto" className="sc-text-link mt-2 block w-fit">
+                  {credit.label}
+                </a>
+              )}
+            </div>
             <div className="sc-preferences flex items-center gap-5 -ms-[0.04em]">
               <PreferenceSelect
                 label={t.languageAria}
