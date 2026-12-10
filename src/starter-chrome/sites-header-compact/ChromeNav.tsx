@@ -12,22 +12,12 @@ import './site-chrome.css'
 const navMegaNavRoot = 'fixed inset-x-0 top-0 z-[100]'
 const navMegaNavBar =
   'relative z-[3] w-full rounded-none border-0 transition-[background-color,backdrop-filter] duration-300 ease-in-out ' +
-  'bg-transparent dark:bg-transparent ' +
-  // Match the /new page palette: light = #EAEAEA, dark = #1A1A1A (was pure white / rgb(32,29,29)).
-  'group-data-[menu-open=true]:bg-surface dark:group-data-[menu-open=true]:bg-ink ' +
-  'group-data-[menu-open=true]:backdrop-blur-none group-data-[menu-open=true]:[-webkit-backdrop-filter:none] ' +
-  'group-data-[nav-scrolled=true]:bg-surface dark:group-data-[nav-scrolled=true]:bg-ink'
+  'group-data-[menu-open=true]:backdrop-blur-none group-data-[menu-open=true]:[-webkit-backdrop-filter:none]'
 const navMegaNavBarStart =
   'relative flex w-full items-center justify-start max-[992px]:items-center max-[992px]:justify-between'
 const navMegaNavBarLogo =
-  'flex flex-none items-center gap-2 no-underline min-[992px]:me-12 ' +
-  // Same color rules as navMegaNavBarLink so the wordmark follows the
-  // inversion/scrolled/menu-open state instead of inheriting body foreground.
-  // menu-open uses ! so it beats nav-inverted regardless of Tailwind class order.
-  'text-[rgb(32,29,29)] dark:text-[#f4f4f4] ' +
-  'group-data-[nav-inverted=true]:text-[var(--nav-ink)] ' +
-  'group-data-[nav-scrolled=true]:text-[rgb(32,29,29)] dark:group-data-[nav-scrolled=true]:text-[#f4f4f4] ' +
-  'group-data-[menu-open=true]:!text-[rgb(32,29,29)] dark:group-data-[menu-open=true]:!text-[#f4f4f4]'
+  'flex flex-none items-center gap-2 no-underline min-[992px]:me-12 text-inherit'
+
 // The desktop logo and the phone toolbar swap at 992px, the width the bar list and the
 // menu script switch at. Swapped at 1024, the toolbar's burger sat in front of Menu up
 // to 1023 and ran the phone menu over the desktop bar: one press stopped the page
@@ -40,10 +30,7 @@ const navMegaNavBarListActions =
 const navMegaNavBarLink =
   'flex cursor-pointer items-center justify-start rounded border-0 bg-transparent font-inherit no-underline ' +
   'min-[992px]:px-2.5 min-[992px]:py-1.5 ' +
-  'text-[rgb(32,29,29)] dark:text-[#f4f4f4] ' +
-  'group-data-[nav-inverted=true]:text-[var(--nav-ink)] ' +
-  'group-data-[nav-scrolled=true]:text-[rgb(32,29,29)] dark:group-data-[nav-scrolled=true]:text-[#f4f4f4] ' +
-  'group-data-[menu-open=true]:!text-[rgb(32,29,29)] dark:group-data-[menu-open=true]:!text-[#f4f4f4] ' +
+  'text-inherit ' +
   'max-[992px]:w-full max-[992px]:rounded-none max-[992px]:min-h-[3rem] max-[992px]:py-3 max-[992px]:text-xl'
 const navMegaNavBarLinkDropdown = 'max-[992px]:items-center max-[992px]:justify-between'
 const navMegaNavBarLinkBack = 'nav-back-link'
@@ -57,18 +44,11 @@ const navMegaNavBarLinkIconDropdown = 'max-[992px]:-rotate-90'
 const navMegaNavBarInner =
   'mb-0 flex w-full list-none items-center justify-start gap-x-3 gap-y-3 pl-0 ' +
   'min-[992px]:flex-row min-[992px]:items-center ' +
-  'max-[992px]:fixed max-[992px]:inset-x-0 max-[992px]:bottom-0 max-[992px]:top-[3.25rem] max-[992px]:z-[1] max-[992px]:flex-col max-[992px]:items-stretch max-[992px]:gap-6 max-[992px]:overflow-auto max-[992px]:bg-surface max-[992px]:py-8 max-[992px]:opacity-0 max-[992px]:invisible ' +
-  'dark:max-[992px]:bg-ink'
+  'max-[992px]:fixed max-[992px]:inset-x-0 max-[992px]:bottom-0 max-[992px]:top-[3.25rem] max-[992px]:z-[1] max-[992px]:flex-col max-[992px]:items-stretch max-[992px]:gap-6 max-[992px]:overflow-auto max-[992px]:py-8 max-[992px]:opacity-0 max-[992px]:invisible'
 const navMegaNavBurger =
   'flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-[3px] rounded-none border-0 bg-transparent p-0'
 const navMegaNavBurgerLine =
-  'relative z-[1] block h-0.5 w-5 flex-none rounded-sm p-0 ' +
-  // Mirror the menu-link colour states so the burger follows nav state:
-  // theme default → inverted (white over a dark hero) → scrolled/menu-open revert.
-  'bg-[rgb(32,29,29)] dark:bg-[#f4f4f4] ' +
-  'group-data-[nav-inverted=true]:bg-[var(--nav-ink)] ' +
-  'group-data-[nav-scrolled=true]:bg-[rgb(32,29,29)] dark:group-data-[nav-scrolled=true]:bg-[#f4f4f4] ' +
-  'group-data-[menu-open=true]:!bg-[rgb(32,29,29)] dark:group-data-[menu-open=true]:!bg-[#f4f4f4]'
+  'relative z-[1] block h-0.5 w-5 flex-none rounded-sm bg-current p-0'
 const navMegaNavBack =
   'absolute start-0 z-[2] opacity-0 invisible'
 const navMegaNavBackdrop =
@@ -77,31 +57,27 @@ const navMegaNavDropdownWrapper =
   'pointer-events-none absolute left-0 right-0 top-full z-[2] max-[992px]:fixed max-[992px]:bottom-0 max-[992px]:top-[3.25rem] max-[992px]:z-[4]'
 const navMegaNavDropdownContainer = 'relative h-full overflow-hidden max-[992px]:overflow-auto'
 const navMegaNavDropdownBg =
-  // Match /new page palette (was bg-white / rgb(32,29,29))
-  'absolute inset-0 bg-surface will-change-transform dark:bg-ink max-[992px]:hidden'
+  'absolute inset-0 will-change-transform max-[992px]:hidden'
 const navMegaNavDropdownPanel =
-  'pointer-events-none absolute inset-x-0 bottom-0 top-auto overflow-hidden bg-surface opacity-0 invisible dark:bg-ink max-[992px]:bottom-0 max-[992px]:top-0 max-[992px]:overflow-auto'
+  'pointer-events-none absolute inset-x-0 bottom-0 top-auto overflow-hidden opacity-0 invisible max-[992px]:bottom-0 max-[992px]:top-0 max-[992px]:overflow-auto'
 const navMegaNavDropdownInner =
   'sc-container sc-dropdown-grid relative box-border w-full'
 const navMegaNavPanelCol =
   'sc-category flex min-w-0 flex-col items-stretch gap-y-3 py-3 min-[992px]:py-12'
 const navMegaNavPanelColColored =
-  'bg-black/[0.04] text-ink dark:bg-white/[0.06] dark:text-surface'
-const navMegaNavPanelColColoredLink =
-  'text-ink dark:text-surface'
-const navMegaNavPanelColColoredLabel = 'text-[rgba(26,26,26,0.55)] dark:text-[rgba(234,234,234,0.55)]'
+  'bg-[color-mix(in_srgb,currentColor_6%,transparent)]'
 const navMegaNavPanelLabel =
   // Eyebrow style — same as /new footer column labels: ( CONTACT ).
   // CSS-level parens via before/after pseudo so we don't have to wrap every i18n key.
-  "self-start font-[family-name:var(--font-display)] text-[11px] uppercase leading-none tracking-[0.18em] text-ink/75 dark:text-surface/75 mb-8 -ml-[0.04em] before:content-['(_'] after:content-['_)']"
+  "self-start font-[family-name:var(--font-display)] text-[11px] uppercase leading-none tracking-[0.18em] text-inherit opacity-75 mb-8 -ml-[0.04em] before:content-['(_'] after:content-['_)']"
 const navMegaNavPanelList =
   'mb-0 flex w-full list-none flex-col items-stretch justify-start gap-x-0 gap-y-1 p-0'
 const navMegaNavPanelLink =
-  'inline-flex flex-col items-start justify-start border-0 py-1 -ml-[0.04em] text-ink dark:text-surface ' +
+  'inline-flex flex-col items-start justify-start border-0 py-1 -ml-[0.04em] text-inherit ' +
   'font-[family-name:var(--font-display)] text-[clamp(1.25rem,1.75vw,1.75rem)] font-bold capitalize leading-[1.15] tracking-[-0.02em]'
 const navMegaNavPanelLinkText = 'sc-text-link'
 const navMegaNavPanelLinkDesc =
-  'mt-1 font-[family-name:var(--font-display)] text-[11px] tracking-[0.18em] uppercase text-ink/75 dark:text-surface/75'
+  'mt-1 font-[family-name:var(--font-display)] text-[11px] tracking-[0.18em] uppercase text-inherit opacity-75'
 const navMegaNavBarAction = 'list-none min-w-0'
 
 /*
@@ -782,7 +758,7 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
               <Link
                 href={lh(home)}
                 data-menu-logo=""
-                className={cn(navMegaNavBarLogo, 'mega-nav__bar-logo--mobile-toolbar inline-flex min-w-0 max-w-[min(100%,calc(100vw-5rem))] flex-1 items-center gap-2 text-[rgb(32,29,29)] no-underline dark:text-[#f4f4f4]')}
+                className={cn(navMegaNavBarLogo, 'mega-nav__bar-logo--mobile-toolbar inline-flex min-w-0 max-w-[min(100%,calc(100vw-5rem))] flex-1 items-center gap-2 no-underline')}
                 aria-label={name}
               >
                 <BrandLogo className="min-w-0 shrink" />
@@ -890,7 +866,7 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
               */}
               {menuColumns.map((col, colIndex) => (
                 <div key={colIndex} className={cn(navMegaNavPanelCol, col.tinted && navMegaNavPanelColColored)}>
-                  <span data-menu-fade="" className={cn(navMegaNavPanelLabel, col.tinted && navMegaNavPanelColColoredLabel)}>
+                  <span data-menu-fade="" className={navMegaNavPanelLabel}>
                     {col.eyebrow}
                   </span>
                   <ul className={navMegaNavPanelList}>
@@ -898,7 +874,7 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
                       <li key={linkIndex} data-menu-fade="">
                         <Link
                           href={lh(link.href)}
-                          className={cn(navMegaNavPanelLink, col.tinted && navMegaNavPanelColColoredLink)}
+                          className={navMegaNavPanelLink}
                         >
                           <span className={navMegaNavPanelLinkText}>{link.label}</span>
                           {link.note && <span className={navMegaNavPanelLinkDesc}>{link.note}</span>}

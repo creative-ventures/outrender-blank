@@ -14,21 +14,19 @@
   --sc-ink: var(--site-neutral-ink, light-dark(var(--color-ink, #1a1a1a), var(--color-white, #fff)));
   --sc-paper: var(--site-neutral-paper, light-dark(var(--color-white, #fff), var(--color-black, #000)));
   --nav-ink: var(--sc-ink);
-  color: var(--sc-ink);
+  --preview-section-text: var(--nav-ink);
+  color: var(--nav-ink);
 }
 .mega-nav:is([data-nav-field="black"],[data-nav-field="dark"]) { --sc-field-ink: white; }
 .mega-nav[data-nav-field="primary"] { --sc-field-ink: var(--primary-foreground, white); }
 .mega-nav[data-nav-field="accent"] { --sc-field-ink: var(--accent-foreground, #111); }
 .mega-nav:is([data-nav-scrolled="true"],[data-menu-open="true"]) > :first-child,
 .mega-nav [data-nav-content], .mega-nav [data-dropdown-bg] { background-color: var(--sc-paper); }
+.mega-nav [data-nav-content] { color: var(--sc-ink); }
 .mega-nav[data-overlay-header]:not([data-menu-open="true"], [data-nav-scrolled="true"]) > :first-child {
   background-color: transparent !important;
 }
 .mega-nav .site-actions { font-size: var(--site-action-size,1rem); }
-.mega-nav:not([data-menu-open="true"]):not([data-nav-scrolled="true"]) {
-  color: var(--nav-ink);
-  --preview-section-text: var(--nav-ink);
-}
 .mega-nav[data-nav-field="primary"]:not([data-menu-open="true"]):not([data-nav-scrolled="true"]) .site-bubble strong {
   background: var(--primary-foreground); color: var(--primary);
 }
@@ -38,8 +36,7 @@
 .sc-footer select option { color: CanvasText; background: Canvas; }
 
 .mega-nav .site-actions .site-quiet { color: inherit; }
-.mega-nav:is([data-menu-open="true"],[data-nav-scrolled="true"]) { --nav-ink: var(--sc-ink); }
-@media (max-width: 991px) {
+@media not all and (min-width: 992px) {
   .mega-nav [data-mobile-nav] { background: var(--sc-paper); }
 }
 
@@ -48,12 +45,6 @@
 }
 .mega-nav[data-opening-foreground='light'] { --opening-photo-ink: var(--color-white, #fff); }
 .mega-nav[data-opening-foreground='dark'] { --opening-photo-ink: var(--section-image-dark-ink, #1a1a1a); }
-.mega-nav:is([data-menu-open="true"],[data-nav-scrolled="true"]) :is(.mega-nav__container a:not(.site-actions a), [data-dropdown-toggle], [data-mobile-back] button) {
-  color: var(--sc-ink) !important;
-}
-.mega-nav:is([data-menu-open="true"],[data-nav-scrolled="true"]) [data-burger-line] {
-  background-color: var(--sc-ink) !important;
-}
 
 .sc-container { padding-inline: 2.6%; }
 .sc-grid, .sc-dropdown-grid, .sc-guides {
