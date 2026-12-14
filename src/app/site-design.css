@@ -35,7 +35,7 @@
   :where(main[data-product='sites'], .component-preview[data-product='sites'])::after {
     --guide-columns: 2;
   }
-  :where(main[data-product='sites'], .component-preview[data-product='sites']) {
+  :where(body:has(main[data-product='sites']), .component-preview[data-product='sites']) {
     --site-section-inset-inline: clamp(16px, 3vw, 40px);
   }
 }
