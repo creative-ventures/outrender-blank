@@ -106,7 +106,11 @@ function ChevronDownIcon() {
 }
 
 function BackIcon() {
-  return <ChevronDownMini aria-hidden="true" className="sc-back-caret" />
+  return (
+    <svg aria-hidden="true" className="sc-back-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M5 9l7 7 7-7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
 }
 
 
@@ -837,7 +841,7 @@ export default function ChromeNav({ dropdown = false, languages = defaultLanguag
             </div>
 
             <div data-mobile-back="" className={navMegaNavBack}>
-              <button aria-label={t.nav.backToMenu} className={cn(navMegaNavBarLink, navMegaNavBarLinkBack)}>
+              <button type="button" aria-label={t.nav.backToMenu} className={cn(navMegaNavBarLink, navMegaNavBarLinkBack)}>
                 <BackIcon />
               </button>
             </div>

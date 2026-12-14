@@ -98,21 +98,19 @@ a.sc-text-link:is(:hover,:focus-visible)::after {
 .mega-nav .sc-nav-language { margin-inline-start: 1rem; }
 
 @media not all and (min-width: 992px) {
-  .mega-nav { --sc-mobile-gutter: 2.6%; }
+  .mega-nav { --sc-mobile-gutter: var(--site-section-inset-inline, max(16px, 2.6%)); }
   .mega-nav :is(.mega-nav__container, [data-mobile-nav], .sc-dropdown-grid) {
     padding-inline: var(--sc-mobile-gutter);
   }
   .mega-nav .is--actions { gap: .75rem; }
   .mega-nav .sc-nav-language { margin-inline-start: auto; }
   .mega-nav .sc-dropdown-grid :is(.sc-category > span, .sc-category a) { margin-inline-start: 0; }
-  .mega-nav .nav-back-link { width: 2.75rem; height: 2.75rem; padding: 0; }
+  .mega-nav .nav-back-link { inline-size: 2.75rem; min-block-size: 2.75rem; padding: 0; }
   .mega-nav .sc-back-caret {
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
     rotate: 90deg;
-    scale: 1.4;
-    transform-origin: 50% 50%;
-    margin-inline-start: -.4rem;
   }
   .mega-nav:dir(rtl) .sc-back-caret { rotate: -90deg; }
   .mega-nav .site-actions { font-size: .875rem; }
